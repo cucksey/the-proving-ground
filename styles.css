@@ -73,7 +73,10 @@ h1, h2, h3, h4 { margin: 0; }
   border-bottom: 1px solid var(--line-dark);
 }
 .nav-inner { display: flex; align-items: center; justify-content: space-between; min-height: 68px; gap: 24px; }
-.brand { display: grid; align-content: center; min-height: 44px; gap: 3px; text-decoration: none; }
+.brand { display: flex; align-items: center; min-height: 44px; text-decoration: none; flex-shrink: 0; }
+.brand-logo { display: block; width: clamp(168px, 19vw, 224px); height: auto; }
+.footer-logo { display: block; width: min(236px, 100%); height: auto; margin-bottom: 12px; }
+.letter-logo { display: block; width: min(210px, 100%); height: auto; }
 .wordmark { font: 700 26px/.95 var(--font-display); letter-spacing: .025em; }
 .presenter { color: var(--warm-text); font-size: 12px; line-height: 1.15; }
 .nav-links { display: flex; align-items: center; gap: clamp(16px, 2.5vw, 36px); font-size: 15px; font-weight: 600; }
