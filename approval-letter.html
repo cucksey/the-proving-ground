@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Employer approval letter | The Proving Ground</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; padding: 28px 16px; font: 16px/1.5 system-ui, sans-serif; color: #17211b; background: #ece7dd; }
+    .letter, .toolbar { max-width: 740px; margin-inline: auto; }
+    .letter { background: #faf8f3; border: 1px solid #d7cdbd; padding: clamp(16px, 4vw, 40px); }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+    .toolbar a, .toolbar button { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; padding: 8px 14px; border: 1px solid #254335; background: #254335; color: #fff; font: 600 15px/1.3 system-ui, sans-serif; text-decoration: none; cursor: pointer; }
+    .toolbar a { background: transparent; color: #254335; }
+    :focus-visible { outline: 2px solid #103226; outline-offset: 3px; }
+    .letter-masthead { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: 8px 16px; border-bottom: 1px solid #bfb4a3; padding-bottom: 12px; margin-bottom: 17px; font-size: .87em; }
+    .letter-masthead p { margin: 0; }
+    .letter-wordmark { font-weight: 750; letter-spacing: .035em; color: #183629; }
+    h1 { max-width: 27ch; margin: 0 0 15px; font-size: clamp(23px, 4vw, 35px); line-height: 1.09; }
+    h2 { margin: 16px 0 6px; font-size: 1.05em; }
+    p, ul, dl { margin: 0 0 12px; }
+    ul { padding-inline-start: 22px; }
+    .letter-schedule div { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 10px; padding-block: 7px; border-top: 1px solid #d7cdbd; }
+    .letter-schedule dd { margin: 0; white-space: nowrap; font-weight: 650; }
+    .letter-note { margin: 15px 0 0; padding-top: 10px; border-top: 1px solid #d7cdbd; font-size: .9em; }
+    @page { size: A4; margin: 14mm; }
+    @media print {
+      body { padding: 0; background: #fff; font-size: 11pt; }
+      .toolbar { display: none; }
+      .letter { max-width: none; margin: 0; padding: 0; border: 0; background: #fff; }
+      h1 { max-width: none; font-size: 20pt; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <button type="button" id="print-letter">Print or save as PDF</button>
+    <a href="https://theprovingground.au/">Return to The Proving Ground</a>
+  </div>
+  <article class="letter" aria-labelledby="letter-title">
+    <header class="letter-masthead">
+      <div><p class="letter-wordmark">THE PROVING GROUND</p><p>Presented by Fleeter</p></div>
+      <p>Gold Coast, Queensland<br />Planned for August 2027</p>
+    </header>
+    <h1 id="letter-title">Employer approval and CPD request</h1>
+    <p><strong>To</strong> [Manager or delegate approver]<br /><strong>From</strong> [Name and role]</p>
+    <p>I’m seeking approval to attend The Proving Ground, a two-day fleet leadership and vehicle evaluation summit planned for the Gold Coast in August 2027.</p>
+    <p>The proposed vendor-neutral programme offers up to 16 hours of continuing professional development. A certificate of attendance will record the eligible contact hours I actually attend. I’ll check eligibility under my professional body’s rules.</p>
+    <h2>Proposed programme</h2>
+    <dl class="letter-schedule">
+      <div><dt>Day 1 · Governance, safety and technical clinics</dt><dd>8.5 hrs</dd></div>
+      <div><dt>Day 2 · Procurement, road evaluation and business cases</dt><dd>7.5 hrs</dd></div>
+    </dl>
+    <p>The governance sessions cover AASB S2 climate disclosures for applicable reporting entities. They also cover the 2026 Safety Management System standard under the Heavy Vehicle National Law (HVNL) for operators accredited under the new Heavy Vehicle Accreditation scheme.</p>
+    <h2>What I plan to bring back</h2>
+    <ul>
+      <li>A scored shortlist for our next fleet replacement cycle.</li>
+      <li>A comparison of operating costs, safety and fit for work.</li>
+      <li>A record of eligible contact hours attended.</li>
+    </ul>
+    <p class="letter-note">Dates, venue, track, ticket price and professional endorsements are pending. The proposed core pass covers the two-day technical programme. Optional partner consultations, meals and hospitality are excluded from CPD contact hours.</p>
+  </article>
+  <script>
+    document.getElementById("print-letter").addEventListener("click", () => window.print());
+  </script>
+</body>
+</html>
