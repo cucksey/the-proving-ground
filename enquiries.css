@@ -183,6 +183,58 @@ html:has(#enquiry-dialog[open]) {
   margin: 0;
 }
 
+/* Direct sign-up for summit updates and drive alerts. */
+
+.panel-body .consent {
+  display: grid;
+  grid-template-columns: 24px 1fr;
+  gap: .7em;
+  align-items: start;
+  margin-top: .9em;
+  padding-block: .6em;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.panel-body .consent input {
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  padding: 0;
+  accent-color: var(--forest);
+  cursor: pointer;
+}
+
+.panel-body .consent + .fine {
+  margin-top: .4em;
+}
+
+.panel-body [aria-busy="true"] {
+  background: var(--mute);
+  cursor: progress;
+}
+
+.subscribe-status {
+  margin: .9em 0 0;
+  font-weight: 600;
+}
+
+.subscribe-status:empty {
+  margin: 0;
+}
+
+.subscribe-status[data-state="error"] {
+  color: #8c2f1c;
+}
+
+#subscribe-sent-title:focus {
+  outline: none;
+}
+
+#subscribe-again {
+  margin-top: .8em;
+}
+
 @media (max-width: 460px) {
   .panel-body .panel-action,
   .panel .panel-action {

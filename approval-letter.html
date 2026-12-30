@@ -19,6 +19,9 @@
     h2 { margin: 16px 0 6px; font-size: 1.05em; }
     p, ul { margin: 0 0 12px; }
     ul { padding-inline-start: 22px; }
+    .letter > div { display: flex; flex-wrap: wrap; gap: 0 12px; margin-bottom: 4px; }
+    .letter > div strong { min-width: min(15em, 100%); max-width: 100%; }
+    .letter > div + p { margin-top: 14px; }
     .letter-note { margin: 15px 0 0; padding-top: 10px; border-top: 1px solid #d7cdbd; font-size: .9em; }
     @page { size: A4; margin: 14mm; }
     @media print {
@@ -45,23 +48,21 @@
 </svg></div>
       <p>Gold Coast, Queensland<br />2027</p>
     </header>
-    <h1 id="letter-title">Request to attend The Proving Ground National Fleet Summit</h1>
-    <p><strong>To</strong> [Manager or delegate approver]<br /><strong>From</strong> [Name and role]</p>
-    <p>I’m seeking approval in principle to attend The Proving Ground National Fleet Summit in 2027. Norwell Motorplex and RACV Royal Pines Resort are the preferred venues, subject to confirmation.</p>
-    <p>I’d like to take an example of a route our fleet runs regularly and use it to compare vehicles, operating costs and service coverage. I’ll check which vehicles are available before deciding whether to take part in the driving sessions.</p>
-    <h2>Proposed programme</h2>
-    <ul>
-      <li><strong>Opening day</strong> offers supervised vehicle comparisons or championship golf. Both groups meet for the sunset welcome.</li>
-      <li><strong>Summit day one</strong> includes fleet procurement discussions, an exhibition, private meetings and the gala dinner.</li>
-      <li><strong>Summit day two</strong> includes supplier meetings, a workshop on vehicle trials and a closing lunch.</li>
-    </ul>
-    <h2>What I would bring back</h2>
-    <ul>
-      <li>A shortlist of vehicles to consider for our routes and shift patterns.</li>
-      <li>Notes on running costs, service arrangements and safety.</li>
-      <li>A brief for the trials I recommend at our workplace.</li>
-    </ul>
-    <p class="letter-note">Dates, venues and prices are still to be confirmed. I’ll submit costs and travel details for approval before making any booking.</p>
+    <h1 id="letter-title">Request for professional development leave</h1>
+    <p><strong>To</strong> [Manager or HR contact]<br><strong>From</strong> [Name and role]<br><strong>Date</strong> [Date of request]</p>
+    <p>I’m seeking approval in principle to attend The Proving Ground National Fleet Summit on the Gold Coast in 2027. I’d like to use the training to decide whether we should keep, replace or trial a vehicle for [route or team].</p>
+    <h2>What I’ll learn</h2>
+    <p>Fleet Decisions in Practice includes six proposed hours of structured learning within the summit pass.</p>
+    <p>On Tuesday I’ll compare whole-of-life costs and check vehicle fit, safety and charging against our shift pattern. On Wednesday I’ll work through fleet case studies, design a trial and test my recommendation with a colleague.</p>
+    <h2>What I’ll bring back</h2>
+    <p>By [date], I’ll give [team or manager] a one-page recommendation with a cost comparison, a safety risk to address and the evidence we need from a trial.</p>
+    <p>I’ll request a record of the sessions I attend and the time spent in each. Please confirm how we should record this learning under our professional development policy.</p>
+    <h2>Time and cost</h2>
+    <div><strong>Leave requested</strong> [Dates and number of days]</div>
+    <div><strong>Summit fee</strong> $[amount]</div>
+    <div><strong>Travel and accommodation</strong> $[amount]</div>
+    <div><strong>Total requested</strong> $[amount]</div>
+    <p>The six hours exclude Monday’s activities, supplier meetings and hospitality. Dates, venues and fees are subject to confirmation. I’ll seek final approval before booking.</p>
   </article>
   <script>
     document.getElementById("print-letter").addEventListener("click", () => window.print());

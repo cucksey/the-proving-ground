@@ -766,14 +766,9 @@
   box-shadow: 0 18px 44px -26px #17201a80;
 }
 
-.detail .letter-extract ul {
-  margin-top: 1em;
-  padding-left: 1.1em;
-  list-style: disc;
-}
-
-.detail .letter-extract li + li {
-  margin-top: .6em;
+.detail .letter-extract blockquote {
+  margin: 1em 0 0;
+  line-height: 1.55;
 }
 
 .detail .letter-extract p {

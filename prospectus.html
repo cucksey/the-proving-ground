@@ -153,19 +153,10 @@
   </div>
 
   <div id="enquiries">
-    <section class="panel" id="drive-alerts" tabindex="-1">
+    <section class="panel" id="drive-alerts" data-topic="drives" data-consent="Email me when a drive day opens near my postcode." tabindex="-1">
       <h2 id="drive-alerts-title">Get local drive alerts</h2>
-      <p>Which cars would you like to drive? Ask for an email when a matching drive day opens near you.</p>
-      <template data-message="Please email me when I can drive these cars near my postcode. This request is for drive day alerts only.">
-        <label>Postcode
-          <input name="Postcode" inputmode="numeric" autocomplete="postal-code" required pattern="[0-9]{4}" maxlength="4" title="Enter a four-digit Australian postcode">
-        </label>
-        <label>Cars you want to drive
-          <input name="Cars" required pattern=".*\S.*" maxlength="160" placeholder="Make, model and grade">
-        </label>
-        <p class="fine">This asks for local alerts only. It doesn’t book a drive or request a dealer call. You can ask us to stop alerts by email.</p>
-      </template>
-      <p class="direct">Email <a href="mailto:delegates@theprovingground.au?subject=Local%20drive%20alerts">delegates@theprovingground.au</a></p>
+      <p>We’ll email you when a weekend drive day opens near you. You can then see which cars are coming and decide whether to book.</p>
+      <p class="direct">Email your postcode to <a href="mailto:delegates@theprovingground.au?subject=Local%20drive%20alerts">delegates@theprovingground.au</a></p>
       <a class="return" href="#top">Back to top</a>
     </section>
 
@@ -187,15 +178,9 @@
       <a class="return" href="#top">Back to top</a>
     </section>
 
-    <section class="panel" id="summit-updates" tabindex="-1">
+    <section class="panel" id="summit-updates" data-topic="summit" data-consent="Email me updates about The Proving Ground National Fleet Summit." tabindex="-1">
       <h2 id="summit-updates-title">Get summit updates</h2>
-      <p>Ask for an email when dates, venues and registration details are available for The Proving Ground National Fleet Summit.</p>
-      <template data-message="Please email me when you confirm the dates, venues and registration details for The Proving Ground National Fleet Summit 2027.">
-        <label>Organisation (optional)
-          <input name="Organisation" autocomplete="organization" maxlength="100">
-        </label>
-        <p class="fine">This is an update request. You can decide whether to register once the details are available.</p>
-      </template>
+      <p>We’ll email you when the dates, venues and registration details are confirmed.</p>
       <p class="direct">Email <a href="mailto:delegates@theprovingground.au?subject=The%20Proving%20Ground%20National%20Fleet%20Summit%202027%20updates">delegates@theprovingground.au</a></p>
       <a class="return" href="#top">Back to top</a>
     </section>
@@ -251,6 +236,27 @@
         </svg>
       </button>
       <div id="panel-content"></div>
+      <form id="subscribe-form" method="dialog" hidden>
+        <label>Email
+          <input type="email" name="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="254" required>
+        </label>
+        <label id="subscribe-postcode">Postcode
+          <input name="postcode" inputmode="numeric" autocomplete="postal-code" pattern="[0-9]{4}" maxlength="4" title="Enter a four-digit Australian postcode" required>
+        </label>
+        <label class="consent">
+          <input type="checkbox" name="consent" required>
+          <span id="subscribe-consent"></span>
+        </label>
+        <p class="fine">We’ll send you a link to confirm. You can unsubscribe at any time. <a href="privacy.html#updates">How we use your details</a>.</p>
+        <button class="panel-action" type="submit">Sign up</button>
+        <p class="subscribe-status" id="subscribe-status" role="status"></p>
+      </form>
+      <section class="panel" id="subscribe-sent" aria-labelledby="subscribe-sent-title" hidden>
+        <h2 id="subscribe-sent-title" tabindex="-1">Check your email</h2>
+        <p>We’ve sent a link to <strong id="subscribe-address"></strong>. Open it within 24 hours to confirm.</p>
+        <p>If you can’t see it in a few minutes, check your junk folder. You can unsubscribe at any time.</p>
+        <button type="button" id="subscribe-again">Use a different email address</button>
+      </section>
       <form id="enquiry-form" method="dialog" hidden>
         <div id="request-fields"></div>
         <label>Reply email

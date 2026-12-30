@@ -65,9 +65,14 @@
         <p>We record when you request a link and when we supply the file. If you ask to discuss a partnership, we record that choice and pass your enquiry to our event team. You can include a phone number if you’d prefer a call. Otherwise we reply by email.</p>
         <p>A download doesn’t sign you up for marketing. We don’t give your details to exhibitors, dealers or other brands for their own use.</p>
 
-        <h2 id="email-enquiries">Enquiries and event updates</h2>
-        <p>Our other enquiry forms prepare an email on your device. We receive your details when you send the email. We use your reply address and the information you include, such as a postcode, vehicle preference or proposed location, to answer that request.</p>
-        <p>If you ask for drive alerts or summit updates, we email you about the events you chose. You can stop updates or withdraw a contact request at any time by replying to us or <a href="mailto:partners@theprovingground.au?subject=Stop%20updates">emailing the events team</a>. We ask before introducing you to a partner.</p>
+        <h2 id="updates">Summit updates and local drive alerts</h2>
+        <p>Choose summit updates or local drive alerts separately. We need your email address to send a confirmation link. For drive alerts, we also need your postcode to find events near you. You can browse the site without signing up.</p>
+        <p>We only start sending the updates you choose after you confirm by email. We record your choice, when you asked and when you confirmed. The link expires after 24 hours. Each confirmed subscription lasts up to 12 months. Confirming a new request for the same emails renews that choice.</p>
+        <p>Use the unsubscribe link in your emails to stop that subscription immediately. You can also reply or <a href="mailto:delegates@theprovingground.au?subject=Stop%20updates">email the events team</a>. Stopping one type of email leaves your other choices in place. We keep a temporary record for 24 hours to prevent an older link from restarting emails.</p>
+        <p>We store these records in Sydney, separately from prospectus requests. We don’t share your subscription with other brands, dealers or exhibitors.</p>
+
+        <h2 id="email-enquiries">Other enquiries</h2>
+        <p>When you email us about team pricing, a workplace visit, a launch or a partnership, we use your contact details and the information you send to answer that enquiry. You can withdraw a request by replying. We ask before introducing you to a partner.</p>
 
         <h2>How we look after your information</h2>
         <p>We store prospectus records in Sydney and restrict access to the people who manage the service and event enquiries. An unused request expires after 24 hours. We keep a download record for up to 12 months. Expired records stop being available to the service and are removed automatically, usually within a few days.</p>
@@ -75,7 +80,7 @@
         <p>Our hosting, storage and email providers process information to deliver these services. Hosting and email services can process information outside Australia, including in the United States. We may also disclose information where the law requires it.</p>
 
         <h2>When you browse</h2>
-        <p>Our host may record your IP address, the page you visit, your browser and the time of your visit. To limit repeated requests, our download service keeps temporary counts using a scrambled version of your network address and email address. We don’t use advertising cookies, tracking pixels or session recordings.</p>
+        <p>Our host may record your IP address, the page you visit, your browser and the time of your visit. To limit repeated requests, our email service keeps temporary counts using a scrambled version of your network address and email address. We don’t use advertising cookies, tracking pixels or session recordings.</p>
 
         <h2>Access, corrections and complaints</h2>
         <p>To see or correct your details, request deletion, ask for a copy of this policy or make a privacy complaint, email <a href="mailto:partners@theprovingground.au?subject=Privacy%20request">partners@theprovingground.au</a>. Tell us what happened and the outcome you’d like. We may need to check your identity before releasing information.</p>
@@ -108,19 +113,10 @@
   </div>
 
   <div id="enquiries">
-    <section class="panel" id="drive-alerts" tabindex="-1">
+    <section class="panel" id="drive-alerts" data-topic="drives" data-consent="Email me when a drive day opens near my postcode." tabindex="-1">
       <h2 id="drive-alerts-title">Get local drive alerts</h2>
-      <p>Which cars would you like to drive? Ask for an email when a matching drive day opens near you.</p>
-      <template data-message="Please email me when I can drive these cars near my postcode. This request is for drive day alerts only.">
-        <label>Postcode
-          <input name="Postcode" inputmode="numeric" autocomplete="postal-code" required pattern="[0-9]{4}" maxlength="4" title="Enter a four-digit Australian postcode">
-        </label>
-        <label>Cars you want to drive
-          <input name="Cars" required pattern=".*\S.*" maxlength="160" placeholder="Make, model and grade">
-        </label>
-        <p class="fine">This asks for local alerts only. It doesn’t book a drive or request a dealer call. You can ask us to stop alerts by email.</p>
-      </template>
-      <p class="direct">Email <a href="mailto:delegates@theprovingground.au?subject=Local%20drive%20alerts">delegates@theprovingground.au</a></p>
+      <p>We’ll email you when a weekend drive day opens near you. You can then see which cars are coming and decide whether to book.</p>
+      <p class="direct">Email your postcode to <a href="mailto:delegates@theprovingground.au?subject=Local%20drive%20alerts">delegates@theprovingground.au</a></p>
       <a class="return" href="#top">Back to top</a>
     </section>
 
@@ -142,15 +138,9 @@
       <a class="return" href="#top">Back to top</a>
     </section>
 
-    <section class="panel" id="summit-updates" tabindex="-1">
+    <section class="panel" id="summit-updates" data-topic="summit" data-consent="Email me updates about The Proving Ground National Fleet Summit." tabindex="-1">
       <h2 id="summit-updates-title">Get summit updates</h2>
-      <p>Ask for an email when dates, venues and registration details are available for The Proving Ground National Fleet Summit.</p>
-      <template data-message="Please email me when you confirm the dates, venues and registration details for The Proving Ground National Fleet Summit 2027.">
-        <label>Organisation (optional)
-          <input name="Organisation" autocomplete="organization" maxlength="100">
-        </label>
-        <p class="fine">This is an update request. You can decide whether to register once the details are available.</p>
-      </template>
+      <p>We’ll email you when the dates, venues and registration details are confirmed.</p>
       <p class="direct">Email <a href="mailto:delegates@theprovingground.au?subject=The%20Proving%20Ground%20National%20Fleet%20Summit%202027%20updates">delegates@theprovingground.au</a></p>
       <a class="return" href="#top">Back to top</a>
     </section>
@@ -206,6 +196,27 @@
         </svg>
       </button>
       <div id="panel-content"></div>
+      <form id="subscribe-form" method="dialog" hidden>
+        <label>Email
+          <input type="email" name="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="254" required>
+        </label>
+        <label id="subscribe-postcode">Postcode
+          <input name="postcode" inputmode="numeric" autocomplete="postal-code" pattern="[0-9]{4}" maxlength="4" title="Enter a four-digit Australian postcode" required>
+        </label>
+        <label class="consent">
+          <input type="checkbox" name="consent" required>
+          <span id="subscribe-consent"></span>
+        </label>
+        <p class="fine">We’ll send you a link to confirm. You can unsubscribe at any time. <a href="privacy.html#updates">How we use your details</a>.</p>
+        <button class="panel-action" type="submit">Sign up</button>
+        <p class="subscribe-status" id="subscribe-status" role="status"></p>
+      </form>
+      <section class="panel" id="subscribe-sent" aria-labelledby="subscribe-sent-title" hidden>
+        <h2 id="subscribe-sent-title" tabindex="-1">Check your email</h2>
+        <p>We’ve sent a link to <strong id="subscribe-address"></strong>. Open it within 24 hours to confirm.</p>
+        <p>If you can’t see it in a few minutes, check your junk folder. You can unsubscribe at any time.</p>
+        <button type="button" id="subscribe-again">Use a different email address</button>
+      </section>
       <form id="enquiry-form" method="dialog" hidden>
         <div id="request-fields"></div>
         <label>Reply email

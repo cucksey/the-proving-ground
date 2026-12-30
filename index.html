@@ -65,12 +65,12 @@
           </p>
           <p class="blurb">Compare cars from different brands, back&nbsp;to&nbsp;back in one morning.</p>
           <a class="action primary" href="#drive-alerts">Get local drive alerts<svg aria-hidden="true"><use href="#icon-arrow"/></svg></a>
-          <p class="hint">Choose your cars and postcode.</p>
+          <p class="hint">All we need is your email and postcode.</p>
         </div>
       </section>
 
       <div class="band">
-        <p class="band-title">The Proving Ground National Fleet Summit <span class="year">2027</span></p>
+        <p class="band-title">The Proving Ground National Fleet Summit <span class="year">2027</span> <span class="band-note">Professional development for fleet teams</span></p>
         <div class="band-links">
           <a class="action" href="fleet-summit.html#programme">View programme<svg aria-hidden="true"><use href="#icon-arrow"/></svg></a>
           <a class="action" href="prospectus.html">Get the prospectus (PDF)<svg aria-hidden="true"><use href="#icon-download"/></svg></a>
@@ -114,8 +114,30 @@
             Gold Coast, Queensland · 2027
           </p>
         </div>
+        <div class="learning-lead">
+          <div class="learning-copy">
+            <h3>Professional development for people who run fleets</h3>
+            <div>
+              <p>Bring one vehicle decision you need to make. Work through it with other fleet managers over six proposed hours, all in the same summit pass.</p>
+              <div class="story-actions">
+                <a class="action" href="professional-development.html">Explore professional development<svg aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+                <a class="action" href="the-proving-ground-employer-pack.pdf" download>Download the employer pack (PDF)<svg aria-hidden="true"><use href="#icon-download"/></svg></a>
+              </div>
+            </div>
+          </div>
+          <div class="hours" role="img" aria-label="Six proposed hours. Tuesday has 75 minutes on costs and 105 on suitability. Wednesday has 75 minutes on case studies, 90 on trial design and 15 for review.">
+            <div class="hours-day">
+              <div class="hours-line"><span><b>75 min</b> Costs</span><span><b>105 min</b> Suitability</span></div>
+              <span class="hours-total">Tuesday, 3 hours</span>
+            </div>
+            <div class="hours-day">
+              <div class="hours-line"><span><b>75 min</b> Case studies</span><span><b>90 min</b> Trial design</span><span><b>15 min</b> Review</span></div>
+              <span class="hours-total">Wednesday, 3 hours</span>
+            </div>
+          </div>
+        </div>
         <div class="fleetnote">
-          <p>Our first choices for opening day are Norwell Motorplex for supervised drives and RACV Royal Pines Resort for championship golf. Dates and venues are subject to confirmation.</p>
+          <p>Proposed opening day locations are Norwell Motorplex for supervised drives and RACV Royal Pines Resort for championship golf. Dates and venues are subject to confirmation.</p>
           <div class="summit-actions">
             <a class="action" href="fleet-summit.html">Explore the summit<svg aria-hidden="true"><use href="#icon-arrow"/></svg></a>
             <a class="action" href="#summit-updates">Get summit updates<svg aria-hidden="true"><use href="#icon-arrow"/></svg></a>
@@ -160,19 +182,10 @@
   </div>
 
   <div id="enquiries">
-    <section class="panel" id="drive-alerts" tabindex="-1">
+    <section class="panel" id="drive-alerts" data-topic="drives" data-consent="Email me when a drive day opens near my postcode." tabindex="-1">
       <h2 id="drive-alerts-title">Get local drive alerts</h2>
-      <p>Which cars would you like to drive? Ask for an email when a matching drive day opens near you.</p>
-      <template data-message="Please email me when I can drive these cars near my postcode. This request is for drive day alerts only.">
-        <label>Postcode
-          <input name="Postcode" inputmode="numeric" autocomplete="postal-code" required pattern="[0-9]{4}" maxlength="4" title="Enter a four-digit Australian postcode">
-        </label>
-        <label>Cars you want to drive
-          <input name="Cars" required pattern=".*\S.*" maxlength="160" placeholder="Make, model and grade">
-        </label>
-        <p class="fine">This asks for local alerts only. It doesn’t book a drive or request a dealer call. You can ask us to stop alerts by email.</p>
-      </template>
-      <p class="direct">Email <a href="mailto:delegates@theprovingground.au?subject=Local%20drive%20alerts">delegates@theprovingground.au</a></p>
+      <p>We’ll email you when a weekend drive day opens near you. You can then see which cars are coming and decide whether to book.</p>
+      <p class="direct">Email your postcode to <a href="mailto:delegates@theprovingground.au?subject=Local%20drive%20alerts">delegates@theprovingground.au</a></p>
       <a class="return" href="#top">Back to the homepage</a>
     </section>
 
@@ -194,15 +207,9 @@
       <a class="return" href="#top">Back to the homepage</a>
     </section>
 
-    <section class="panel" id="summit-updates" tabindex="-1">
+    <section class="panel" id="summit-updates" data-topic="summit" data-consent="Email me updates about The Proving Ground National Fleet Summit." tabindex="-1">
       <h2 id="summit-updates-title">Get summit updates</h2>
-      <p>Ask for an email when dates, venues and registration details are available for The Proving Ground National Fleet Summit.</p>
-      <template data-message="Please email me when you confirm the dates, venues and registration details for The Proving Ground National Fleet Summit 2027.">
-        <label>Organisation (optional)
-          <input name="Organisation" autocomplete="organization" maxlength="100">
-        </label>
-        <p class="fine">This is an update request. You can decide whether to register once the details are available.</p>
-      </template>
+      <p>We’ll email you when the dates, venues and registration details are confirmed.</p>
       <p class="direct">Email <a href="mailto:delegates@theprovingground.au?subject=The%20Proving%20Ground%20National%20Fleet%20Summit%202027%20updates">delegates@theprovingground.au</a></p>
       <a class="return" href="#top">Back to the homepage</a>
     </section>
@@ -258,6 +265,27 @@
         </svg>
       </button>
       <div id="panel-content"></div>
+      <form id="subscribe-form" method="dialog" hidden>
+        <label>Email
+          <input type="email" name="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="254" required>
+        </label>
+        <label id="subscribe-postcode">Postcode
+          <input name="postcode" inputmode="numeric" autocomplete="postal-code" pattern="[0-9]{4}" maxlength="4" title="Enter a four-digit Australian postcode" required>
+        </label>
+        <label class="consent">
+          <input type="checkbox" name="consent" required>
+          <span id="subscribe-consent"></span>
+        </label>
+        <p class="fine">We’ll send you a link to confirm. You can unsubscribe at any time. <a href="privacy.html#updates">How we use your details</a>.</p>
+        <button class="panel-action" type="submit">Sign up</button>
+        <p class="subscribe-status" id="subscribe-status" role="status"></p>
+      </form>
+      <section class="panel" id="subscribe-sent" aria-labelledby="subscribe-sent-title" hidden>
+        <h2 id="subscribe-sent-title" tabindex="-1">Check your email</h2>
+        <p>We’ve sent a link to <strong id="subscribe-address"></strong>. Open it within 24 hours to confirm.</p>
+        <p>If you can’t see it in a few minutes, check your junk folder. You can unsubscribe at any time.</p>
+        <button type="button" id="subscribe-again">Use a different email address</button>
+      </section>
       <form id="enquiry-form" method="dialog" hidden>
         <div id="request-fields"></div>
         <label>Reply email
