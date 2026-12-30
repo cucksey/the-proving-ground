@@ -1,206 +1,130 @@
 (() => {
-  const menuToggle = document.getElementById("menuToggle");
-  const primaryNav = document.getElementById("primaryNav");
+  const dialog = document.querySelector("#enquiry-dialog");
+  if (!dialog || !dialog.showModal) return;
 
-  function setMenuOpen(open) {
-    menuToggle.setAttribute("aria-expanded", String(open));
-    primaryNav.classList.toggle("is-open", open);
+  const panels = document.querySelector("#enquiries");
+  const content = dialog.querySelector("#panel-content");
+  const form = dialog.querySelector("form");
+  const fields = dialog.querySelector("#request-fields");
+  const review = dialog.querySelector("#review");
+  const draft = dialog.querySelector("#draft");
+  const compose = dialog.querySelector("#compose");
+  const status = dialog.querySelector("#copy-status");
+  const closeButton = dialog.querySelector(".dismiss");
+
+  // Without dialog support the same links display an inline section with a direct email link.
+  panels.hidden = true;
+
+  function panelFor(hash) {
+    const target = document.getElementById(hash.slice(1));
+    return target?.matches("#enquiries > .panel") ? target : null;
   }
 
-  menuToggle.addEventListener("click", () => {
-    setMenuOpen(menuToggle.getAttribute("aria-expanded") === "false");
-  });
-  primaryNav.addEventListener("click", (event) => {
-    if (event.target.closest("a")) setMenuOpen(false);
-  });
-  document.getElementById("siteHeader").addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && menuToggle.getAttribute("aria-expanded") === "true") {
-      setMenuOpen(false);
-      menuToggle.focus();
-    }
-  });
-
-  const tabList = document.querySelector('[role="tablist"]');
-  const tabs = Array.from(tabList.querySelectorAll('[role="tab"]'));
-  const panels = tabs.map((tab) => document.getElementById(tab.getAttribute("aria-controls")));
-
-  function selectTab(index) {
-    tabs.forEach((tab, position) => {
-      const selected = position === index;
-      tab.tabIndex = selected ? 0 : -1;
-      tab.setAttribute("aria-selected", String(selected));
-      panels[position].hidden = !selected;
-    });
-  }
-
-  tabs.forEach((tab, index) => {
-    tab.addEventListener("focus", () => selectTab(index));
-    tab.addEventListener("click", () => selectTab(index));
-    tab.addEventListener("keydown", (event) => {
-      const destinations = {
-        ArrowLeft: (index + tabs.length - 1) % tabs.length,
-        ArrowRight: (index + 1) % tabs.length,
-        Home: 0,
-        End: tabs.length - 1
-      };
-      if (!Object.hasOwn(destinations, event.key)) return;
-      event.preventDefault();
-      tabs[destinations[event.key]].focus();
-    });
-  });
-
-  const enquiry = document.getElementById("enquiryModal");
-  const approval = document.getElementById("businessCaseModal");
-  const dialogTitle = document.getElementById("modalTitle");
-  const dialogIntro = document.getElementById("modalSub");
-  const interestLabel = document.getElementById("dynamicFieldLabel");
-  const interestInput = document.getElementById("interestInput");
-  const form = document.getElementById("enquiryForm");
-  const status = document.getElementById("draftStatus");
-  const draftPanel = document.getElementById("draftPanel");
-  const draftPreview = document.getElementById("draftPreview");
-  const modeButtons = document.querySelectorAll(".switch-btn");
-  const letterStatus = document.getElementById("letterStatus");
-  const letter = approval.querySelector(".letter");
-  const openApproval = document.getElementById("openBusinessCase");
-
-  const modes = {
-    partner: {
-      title: "Request partner prospectus",
-      intro: "Receive the 2027 Partner Prospectus, founding tier availability and vehicle staging brief.",
-      label: "Partner category",
-      email: "partners@theprovingground.au",
-      subject: "The Proving Ground | 2027 partner prospectus request"
-    },
-    delegate: {
-      title: "Register to attend",
-      intro: "Join the priority list for corporate, utility and public-sector fleet leaders ahead of 2027 delegate registration.",
-      label: "Approximate fleet size and mix",
-      email: "delegates@theprovingground.au",
-      subject: "The Proving Ground | 2027 delegate registration interest"
-    },
-    media: {
-      title: "Speaking and press enquiries",
-      intro: "Propose a practitioner fleet session or request accredited trade media access.",
-      label: "Publication or session topic",
-      email: "partners@theprovingground.au",
-      subject: "The Proving Ground | 2027 speaker or media enquiry"
-    }
-  };
-
-  let activeMode = "partner";
-  let returnFocus = null;
-
-  function setMode(mode) {
-    activeMode = mode;
-    const details = modes[mode];
-    dialogTitle.textContent = details.title;
-    dialogIntro.textContent = details.intro;
-    interestLabel.textContent = details.label + " (optional)";
-    interestInput.value = "";
+  function clearRequest() {
+    form.reset();
+    form.hidden = true;
+    fields.replaceChildren();
+    draft.value = "";
+    compose.removeAttribute("href");
     status.textContent = "";
-    draftPreview.value = "";
-    draftPanel.hidden = true;
-    modeButtons.forEach((button) => {
-      button.setAttribute("aria-pressed", String(button.dataset.mode === mode));
-    });
+    review.hidden = true;
+    if (content.firstElementChild) panels.append(content.firstElementChild);
   }
 
-  function showDialog(dialog, opener) {
-    const fromDrawer = primaryNav.contains(opener);
-    returnFocus = fromDrawer ? menuToggle : opener;
-    if (fromDrawer) setMenuOpen(false);
-    dialog.showModal();
+  function showPanel(panel) {
+    clearRequest();
+    content.append(panel);
+    dialog.setAttribute("aria-labelledby", panel.querySelector("h2").id);
+
+    const template = panel.querySelector("template");
+    if (template) {
+      fields.append(template.content.cloneNode(true));
+      form.hidden = false;
+    }
+
+    if (!dialog.open) dialog.showModal();
+    dialog.scrollTop = 0;
+    closeButton.focus({ preventScroll: true });
   }
 
-  document.querySelectorAll("[data-open-modal]").forEach((button) => {
-    button.addEventListener("click", () => {
-      form.reset();
-      setMode(button.dataset.openModal);
-      showDialog(enquiry, button);
-    });
-  });
-  openApproval.addEventListener("click", () => {
-    letterStatus.textContent = "";
-    showDialog(approval, openApproval);
+  // Keep page section links native, including opening them in a new tab.
+  document.addEventListener("click", (event) => {
+    const link = event.target.closest('a[href^="#"]');
+    if (!link || event.defaultPrevented || event.button !== 0 ||
+        event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    const panel = panelFor(link.hash);
+    if (!panel) return;
+
+    event.preventDefault();
+    showPanel(panel);
   });
 
-  [enquiry, approval].forEach((dialog) => {
-    dialog.querySelector("[data-close-dialog]").addEventListener("click", () => dialog.close());
-    dialog.addEventListener("click", (event) => {
-      if (event.target === dialog) dialog.close();
-    });
-    dialog.addEventListener("close", () => {
-      if (returnFocus && returnFocus.getClientRects().length) {
-        returnFocus.focus();
-      }
-    });
-  });
-
-  modeButtons.forEach((button) => {
-    button.addEventListener("click", () => setMode(button.dataset.mode));
-  });
-
-  function buildDraft() {
-    const details = modes[activeMode];
-    const fields = new FormData(form);
-    const body = [
-      `Name: ${fields.get("name")}`,
-      `Role: ${fields.get("role")}`,
-      `Organisation: ${fields.get("org")}`,
-      `Work email: ${fields.get("email")}`,
-      `${details.label}: ${fields.get("interest") || "Not specified"}`,
-      `Notes: ${fields.get("notes") || "None"}`
-    ].join("\n");
-    return { details, body, text: `To: ${details.email}\nSubject: ${details.subject}\n\n${body}` };
+  function followFragment() {
+    const panel = panelFor(location.hash);
+    if (panel) {
+      showPanel(panel);
+    } else if (dialog.open && !content.contains(document.getElementById(location.hash.slice(1)))) {
+      dialog.close();
+    }
   }
+  window.addEventListener("hashchange", followFragment);
+  followFragment();
 
-  function showDraft(text) {
-    draftPreview.value = text;
-    draftPanel.hidden = false;
-  }
-
-  form.addEventListener("input", () => {
-    if (!draftPanel.hidden) showDraft(buildDraft().text);
+  closeButton.addEventListener("click", () => dialog.close());
+  dialog.addEventListener("click", (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+  dialog.addEventListener("close", () => {
+    clearRequest();
+    if (panelFor(location.hash)) {
+      history.replaceState(null, "", location.href.split("#")[0]);
+    }
   });
 
+  form.addEventListener("input", (event) => event.target.setCustomValidity(""));
   form.addEventListener("submit", (event) => {
     event.preventDefault();
-    const { details, body, text } = buildDraft();
-    showDraft(text);
-    status.textContent = "Email draft requested. If your email app does not open, use the draft below.";
-    draftPreview.focus();
-    window.location.href = `mailto:${details.email}?subject=${encodeURIComponent(details.subject)}&body=${encodeURIComponent(body)}`;
-  });
-
-  document.getElementById("copyDraft").addEventListener("click", async () => {
-    if (!form.reportValidity()) return;
-    const { text } = buildDraft();
-    showDraft(text);
-    try {
-      await navigator.clipboard.writeText(text);
-      status.textContent = "Draft copied. Paste it into your email app when you’re ready.";
-    } catch {
-      draftPreview.focus();
-      draftPreview.select();
-      status.textContent = "Clipboard unavailable. The draft is selected for manual copy.";
+    for (const field of form.elements) {
+      if (field.required && !field.value.trim()) {
+        field.setCustomValidity("Please enter a value.");
+        field.reportValidity();
+        return;
+      }
     }
-  });
 
-  document.getElementById("copyLetter").addEventListener("click", async () => {
-    try {
-      await navigator.clipboard.writeText(letter.innerText);
-      letterStatus.textContent = "Letter copied.";
-    } catch {
-      letterStatus.textContent = "Clipboard unavailable. Select the letter text or download a copy.";
+    const recipient = new URL(content.querySelector(".direct a").href);
+    const subject = recipient.searchParams.get("subject");
+    const message = content.querySelector("template").dataset.message;
+    const lines = [message, ""];
+    for (const [label, value] of new FormData(form)) {
+      if (value.trim()) lines.push(label + ": " + value.trim());
     }
+    const body = lines.join("\r\n");
+
+    draft.value = ["To: " + recipient.pathname, "Subject: " + subject, "", body].join("\n");
+    compose.href = recipient.href + "&body=" + encodeURIComponent(body);
+    form.hidden = true;
+    review.hidden = false;
+    draft.setSelectionRange(0, 0);
+    draft.scrollTop = 0;
+    draft.focus();
   });
 
-  document.getElementById("printLetterBtn").addEventListener("click", () => {
-    document.body.classList.add("printing-approval");
-    window.addEventListener("afterprint", () => {
-      document.body.classList.remove("printing-approval");
-    }, { once: true });
-    window.print();
+  dialog.querySelector("#edit").addEventListener("click", () => {
+    review.hidden = true;
+    status.textContent = "";
+    form.hidden = false;
+    form.querySelector("input, textarea, select").focus();
+  });
+
+  dialog.querySelector("#copy").addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(draft.value);
+      status.textContent = "Copied. Paste the details into your email app.";
+    } catch {
+      draft.focus();
+      draft.select();
+      status.textContent = "The draft is selected. Use your device’s copy command.";
+    }
   });
 })();

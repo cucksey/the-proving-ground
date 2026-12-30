@@ -1,0 +1,595 @@
+/* The Proving Ground prospectus request, legal pages, event contact and the
+   legal row in the footer. Loads on every page after styles.css, and holds
+   its own whether pages.css comes before or after it. */
+
+/* Prospectus request. The photograph fills the opening and the paper steps up
+   beside it, edged in brass like the stepped line in the logo. */
+
+.access,
+.access-contact {
+  --drop: clamp(104px, 9.2vw, 172px);
+  --inset: clamp(28px, 4vw, 76px);
+  --edge: max(5vw, (100vw - 1728px) / 2);
+  --head: clamp(34px, 3.6vw, 66px);
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 46%;
+  padding-left: var(--pad);
+}
+
+.access {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: clamp(600px, 50vw, 920px);
+  background: var(--forest);
+  color: var(--bone);
+}
+
+.access-opening {
+  padding: calc(var(--drop) + var(--head)) var(--inset) clamp(150px, 15vw, 280px) 0;
+}
+
+.access-opening figure {
+  position: absolute;
+  inset: 0 auto 0 0;
+  z-index: -2;
+  width: 64%;
+}
+
+.access-opening img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 100% 100%;
+  -webkit-mask-image: linear-gradient(90deg, #000 84%, transparent);
+  mask-image: linear-gradient(90deg, #000 84%, transparent);
+}
+
+.access-opening::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(180deg, #0a130fe6, #0a130fa6 48%, transparent 80%),
+    linear-gradient(90deg, #0a130f99, transparent 62%);
+}
+
+.access-opening h1 {
+  font-size: clamp(40px, 6vw, 104px);
+}
+
+.access-event {
+  display: block;
+  max-width: 17em;
+  margin-bottom: .62em;
+  color: var(--brass);
+  font-size: clamp(18px, 1.75vw, 30px);
+  font-weight: 560;
+  line-height: 1.16;
+  letter-spacing: -.022em;
+}
+
+.access-opening .blurb {
+  max-width: 27em;
+  margin-top: 1.25em;
+}
+
+.access-sheet {
+  --focus: var(--focus-on-light);
+  --alert: #8c2f1c;
+
+  position: relative;
+  margin-top: var(--drop);
+  padding: var(--head) var(--edge) clamp(36px, 4vw, 72px) var(--inset);
+  border: solid var(--brass);
+  border-width: 2px 0 0 2px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: clamp(16px, 1.2vw, 18px);
+  overflow-wrap: anywhere;
+}
+
+/* The lower tread of the step, running back to the left edge of the page. */
+.access-sheet::before {
+  content: "";
+  position: absolute;
+  right: 100%;
+  bottom: 0;
+  width: 100vw;
+  height: 2px;
+  background: var(--brass);
+}
+
+.access-sheet > section {
+  max-width: 34rem;
+}
+
+.access-sheet [hidden] {
+  display: none;
+}
+
+.access-sheet h2 {
+  font-size: clamp(27px, 2.7vw, 44px);
+  line-height: 1.05;
+}
+
+.access-sheet h2:focus {
+  outline: none;
+}
+
+.access-sheet h2 + p {
+  margin-top: 1.1em;
+}
+
+.access-sheet p + p {
+  margin-top: .8em;
+}
+
+.access-sheet a {
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .22em;
+}
+
+.access-sheet form {
+  margin-top: 1.5em;
+}
+
+.access-field {
+  margin-top: 1.05em;
+}
+
+.access-field label {
+  display: block;
+  font-weight: 600;
+}
+
+.access-field input {
+  display: block;
+  width: 100%;
+  min-height: 50px;
+  margin-top: .38em;
+  padding: .6em .8em;
+  border: 1px solid #7d7b69;
+  border-radius: 0;
+  background: #fffdf8;
+  color: var(--ink);
+  font: 400 1em/1.4 var(--font-body);
+  letter-spacing: 0;
+}
+
+.access-field input:user-invalid {
+  border-color: var(--alert);
+  box-shadow: inset 0 -2px var(--alert);
+}
+
+.access-field .access-hint,
+.access-sheet .access-notice {
+  color: var(--mute);
+  font-size: max(14px, .88em);
+  line-height: 1.45;
+}
+
+.access-hint {
+  margin-top: .4em;
+}
+
+.access-choice {
+  display: grid;
+  grid-template-columns: 24px 1fr;
+  gap: .75em;
+  align-items: start;
+  margin-top: 1.05em;
+  padding-block: .55em;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.access-choice input {
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  accent-color: var(--forest);
+  cursor: pointer;
+}
+
+/* Off the page for people. Only automated form fillers reach it. */
+.access-website {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.access-button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1em;
+  width: 100%;
+  min-height: 56px;
+  margin-top: 1.2em;
+  padding: .85em 1.25em;
+  border: 0;
+  border-radius: 0;
+  background: var(--forest);
+  color: var(--bone);
+  font: 650 1.03em/1.25 var(--font-body);
+  letter-spacing: -.01em;
+  text-align: left;
+  cursor: pointer;
+}
+
+.access-button svg {
+  flex: none;
+  width: 1.4em;
+  height: 1.15em;
+  fill: none;
+  stroke: var(--brass);
+  stroke-width: 1.55;
+}
+
+.access-button:is(:disabled, [aria-busy="true"]) {
+  background: var(--mute);
+  cursor: progress;
+}
+
+.access-link {
+  min-height: 44px;
+  margin-top: .9em;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: 650 1em/1.3 var(--font-body);
+  letter-spacing: -.01em;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .28em;
+  cursor: pointer;
+}
+
+.access-sheet :is(input, button):focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.access-sheet .access-status {
+  margin-top: .9em;
+  font-weight: 600;
+}
+
+.access-sheet .access-status:empty {
+  margin: 0;
+}
+
+.access-sheet .access-status[data-state="error"] {
+  color: var(--alert);
+}
+
+.access-sheet .access-notice {
+  margin-top: 1.1em;
+}
+
+.access-contact {
+  --focus: var(--focus-on-light);
+
+  align-items: start;
+  padding-block: clamp(38px, 4.4vw, 78px);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.access-contact h2 {
+  padding-right: var(--inset);
+  font-size: clamp(25px, 2.7vw, 44px);
+  line-height: 1.06;
+}
+
+/* Lines up with the form fields above. */
+.access-contact .event-contact {
+  padding-left: calc(var(--inset) + 2px);
+}
+
+/* The person to contact. Takes its colour from the section around it. */
+
+.event-contact {
+  scroll-margin-top: 32px;
+}
+
+.event-contact strong {
+  font: 640 1.3em/1.3 var(--font-display);
+  letter-spacing: -.028em;
+}
+
+.home .event-contact a {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  min-height: 44px;
+  margin-top: .2em;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .28em;
+}
+
+.home .closing-call .event-contact {
+  margin-bottom: 1.3em;
+  padding-bottom: .9em;
+  border-bottom: 1px solid #e4bc7b66;
+}
+
+.home .closing-call .event-contact :is(strong, a) {
+  color: var(--brass);
+}
+
+/* Privacy and terms. The title sits on forest behind the masthead, then each
+   heading takes the left column with its text beside it. */
+
+.legal-copy {
+  --focus: var(--focus-on-light);
+  --gap: clamp(30px, 3.6vw, 60px);
+
+  display: grid;
+  grid-template-columns: var(--pad) minmax(0, 1fr) 6% minmax(0, 1.9fr) var(--pad);
+  align-content: start;
+  padding-bottom: clamp(54px, 7.2vw, 124px);
+  background: var(--paper);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.legal-copy > * {
+  grid-column: 4;
+  min-width: 0;
+  max-width: 41em;
+}
+
+.legal-copy > h1 {
+  grid-column: 1 / -1;
+  max-width: none;
+  padding: clamp(136px, 13vw, 240px) var(--pad) clamp(36px, 4.2vw, 76px);
+  border-bottom: 2px solid var(--brass);
+  background: var(--forest);
+  color: var(--bone);
+  font-size: clamp(40px, 6vw, 96px);
+}
+
+.legal-copy > h2 {
+  grid-column: 2;
+  margin-top: var(--gap);
+  padding-top: 18px;
+  border-top: 1px solid #865c2f73;
+  font-size: clamp(21px, 1.85vw, 30px);
+  line-height: 1.16;
+  letter-spacing: -.032em;
+  scroll-margin-top: 0;
+}
+
+.legal-copy > h1 + p {
+  margin-top: var(--gap);
+}
+
+.legal-copy > h2 + * {
+  max-width: none;
+  margin-top: var(--gap);
+  padding-top: 18px;
+  border-top: 1px solid #865c2f73;
+}
+
+.legal-copy > :is(p, ul) + :is(p, ul) {
+  margin-top: .85em;
+}
+
+.legal-copy p,
+.legal-copy li {
+  text-wrap: pretty;
+}
+
+.legal-copy ul {
+  margin-bottom: 0;
+  padding-left: 1.15em;
+}
+
+.legal-copy li + li {
+  margin-top: .45em;
+}
+
+.legal-copy li::marker {
+  color: var(--bronze);
+}
+
+.legal-copy time {
+  font-weight: 600;
+}
+
+.home .legal-copy a {
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--bronze);
+  text-decoration-thickness: 1px;
+  text-underline-offset: .22em;
+}
+
+/* Legal row at the foot of every page */
+
+.legal-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 32px;
+  margin-top: clamp(26px, 2.8vw, 48px);
+  padding-top: 12px;
+  border-top: 1px solid #e4bc7b40;
+  color: #d5dbcf;
+  font-size: clamp(14px, 1.05vw, 16px);
+  line-height: 1.45;
+  letter-spacing: 0;
+}
+
+.legal-footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 clamp(20px, 2.2vw, 36px);
+}
+
+.legal-footer nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 550;
+}
+
+/* Pointer feedback */
+
+@media (hover: hover) {
+  .access-button:not(:disabled, [aria-busy="true"]):hover {
+    background: #294835;
+  }
+
+  .access-button:hover svg {
+    transform: translateX(.2em);
+  }
+
+  #retrieve-pdf:hover svg {
+    transform: translateY(.12em);
+  }
+
+  .home .access-sheet a:hover,
+  .access-link:hover,
+  .home .event-contact a:hover,
+  .home .legal-copy a:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  .home .legal-footer nav a:hover {
+    color: var(--brass);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .access-button {
+    transition: background-color .18s ease;
+  }
+
+  .access-button svg {
+    transition: transform .22s cubic-bezier(.16, 1, .3, 1);
+  }
+}
+
+/* Portrait tablets and phones. The photograph sits behind the title and the
+   form follows straight after it. */
+
+@media (max-width: 820px) {
+  .access,
+  .access-contact {
+    --drop: 84px;
+
+    grid-template-columns: minmax(0, 1fr);
+    padding-left: 0;
+  }
+
+  .access {
+    min-height: 0;
+  }
+
+  .access-opening {
+    position: relative;
+    padding: calc(var(--drop) + 26px) var(--pad) clamp(42px, 11vw, 90px);
+  }
+
+  .access-opening figure {
+    inset: 0;
+    width: 100%;
+  }
+
+  .access-opening img {
+    object-position: 88% 100%;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .access-opening::before {
+    background: linear-gradient(180deg, #0a130fe6, #0a130fb8 68%, #0a130faa 87%, #0a130f42);
+  }
+
+  .access-opening h1 {
+    font-size: clamp(38px, 11vw, 72px);
+  }
+
+  .access-opening .blurb {
+    margin-top: .9em;
+  }
+
+  .access-sheet {
+    margin-top: 0;
+    padding: 32px var(--pad) 40px;
+    border-width: 3px 0 0;
+  }
+
+  .access-sheet::before {
+    display: none;
+  }
+
+  .access-contact {
+    gap: 14px;
+    padding: 0 var(--pad) 44px;
+  }
+
+  .access-contact h2 {
+    padding: 30px 0 0;
+    border-top: 1px solid #865c2f73;
+  }
+
+  .access-contact .event-contact {
+    padding-left: 0;
+  }
+
+  .legal-copy {
+    grid-template-columns: var(--pad) minmax(0, 1fr) var(--pad);
+  }
+
+  .legal-copy > *,
+  .legal-copy > h2 {
+    grid-column: 2;
+  }
+
+  .legal-copy > h2 {
+    max-width: none;
+    font-size: 23px;
+  }
+
+  .legal-copy > h2 + * {
+    max-width: 41em;
+    margin-top: .55em;
+    padding-top: 0;
+    border-top: 0;
+  }
+}
+
+/* The masthead takes two lines here and scales with the logo. */
+
+@media (max-width: 620px) {
+  .access,
+  .access-contact {
+    --drop: calc(21vw + 22px);
+  }
+
+  .legal-copy > h1 {
+    padding-top: calc(21vw + 58px);
+    font-size: clamp(36px, 11vw, 64px);
+  }
+
+  .legal-footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

@@ -1,618 +1,285 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en-AU">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The Proving Ground | Australia's National Fleet Leadership &amp; Vehicle Evaluation Summit</title>
-  <meta name="description" content="The Proving Ground is Australia's national fleet leadership and vehicle evaluation summit on the Gold Coast in August 2027. Two days of executive insight and live side-by-side testing." />
-  <meta name="theme-color" content="#0d1511" />
-  <meta property="og:title" content="The Proving Ground" />
-  <meta property="og:description" content="Australia's national fleet leadership and vehicle evaluation summit. Gold Coast, August 2027." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://theprovingground.au" />
-  <meta property="og:image" content="https://theprovingground.au/assets/social-preview.jpg" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="The Proving Ground, Gold Coast, August 2027. Concept imagery showing fleet vehicles staged outside a twilight resort pavilion." />
-  <meta name="twitter:card" content="summary_large_image" />
-  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-  <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="styles.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Proving Ground | Drive days, workplace test drives and fleet summit</title>
+  <meta name="description" content="Compare cars at a weekend drive day, arrange a workplace visit or a vehicle launch, or explore The Proving Ground National Fleet Summit 2027.">
+  <meta name="theme-color" content="#0d1511">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="The Proving Ground">
+  <meta property="og:locale" content="en_AU">
+  <meta property="og:url" content="https://theprovingground.au/">
+  <meta property="og:title" content="Drive your shortlist | The Proving Ground">
+  <meta property="og:description" content="Compare cars from different brands, back to back in one morning.">
+  <meta property="og:image" content="https://theprovingground.au/assets/drive.webp">
+  <meta property="og:image:type" content="image/webp">
+  <meta property="og:image:width" content="2400">
+  <meta property="og:image:height" content="1350">
+  <meta property="og:image:alt" content="A Nissan X-Trail on a forest road">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="enquiries.css">
+  <link rel="stylesheet" href="access.css">
 </head>
-<body>
+<body id="top">
   <a class="skip-link" href="#main-content">Skip to main content</a>
-  <header class="site-header" id="siteHeader">
-    <div class="container nav-inner">
-      <a href="#main-content" class="brand" aria-label="The Proving Ground home">
-        <img class="brand-logo" src="assets/logo-m4-dark.svg" width="720" height="142" alt="The Proving Ground" />
+
+  <svg class="icon-sprite" width="0" height="0" aria-hidden="true">
+    <symbol id="icon-arrow" viewBox="0 0 22 16">
+      <path d="M1 8H20M13 1l7 7-7 7"/>
+    </symbol>
+    <symbol id="icon-download" viewBox="0 0 22 18">
+      <path d="M11 1v11m-5-5 5 5 5-5M3 12v5h16v-5"/>
+    </symbol>
+    <symbol id="icon-datum" viewBox="0 0 16 16">
+      <path d="M1 6.4H8V3.8h2v4.6H1ZM8 9.6h7v2H10v2.6H8Z"/>
+    </symbol>
+  </svg>
+
+  <div class="home">
+    <header class="masthead">
+      <a class="logo" href="#top">
+        <img src="assets/logo-m4-dark.svg" width="720" height="142" alt="The Proving Ground home">
       </a>
-      <button type="button" id="menuToggle" class="menu-toggle" aria-controls="primaryNav" aria-expanded="false">Menu</button>
-      <nav id="primaryNav" class="nav-links" aria-label="Primary navigation">
-        <a href="#thesis">About</a>
-        <a href="#audience">Who attends</a>
-        <a href="#curriculum">Programme</a>
-        <a href="#experience">The experience</a>
-        <a class="nav-partners" href="#partners">Partners</a>
-        <div class="drawer-actions">
-          <button type="button" class="btn btn-gold btn-go" data-open-modal="partner">Request partner prospectus</button>
-          <button type="button" class="btn btn-outline-light btn-go" data-open-modal="delegate">Register to attend</button>
-        </div>
+      <nav class="navigation" aria-label="Main">
+        <a href="drive-days.html">Drive days</a>
+        <a href="workplace-visits.html">At work</a>
+        <a href="fleet-summit.html">Fleet summit</a>
+        <a href="launches.html">Launches</a>
+        <a href="partners.html">Partners</a>
       </nav>
-    </div>
-  </header>
+    </header>
 
-  <main id="main-content" tabindex="-1">
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-stage">
-        <figure class="hero-media">
-          <picture>
-            <source type="image/webp" srcset="assets/hero-campus-640.webp 640w, assets/hero-campus-960.webp 960w, assets/hero-campus-1376.webp 1376w" sizes="100vw" />
-            <img src="assets/hero-campus.jpg" width="1376" height="768" fetchpriority="high" alt="Modern SUVs and dual-cab utes staged outside a timber-and-glass Gold Coast resort pavilion at twilight." />
-          </picture>
-          <figcaption>Concept imagery · Gold Coast summit campus</figcaption>
-        </figure>
-        <div class="hero-scrim" aria-hidden="true"></div>
+    <main id="main-content" tabindex="-1">
+      <section class="lead" aria-labelledby="lead-title">
+        <img src="assets/drive.webp" width="2400" height="1350" fetchpriority="high" alt="A Nissan X-Trail on a forest road">
+        <div class="intro">
+          <h1 id="lead-title">Drive your <br>shortlist</h1>
+          <p class="meta">
+            <svg aria-hidden="true"><use href="#icon-datum"/></svg>
+            Weekend drive days
+          </p>
+          <p class="blurb">Compare cars from different brands, back&nbsp;to&nbsp;back in one morning.</p>
+          <a class="action primary" href="#drive-alerts">Get local drive alerts<svg aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+          <p class="hint">Choose your cars and postcode.</p>
+        </div>
+      </section>
 
-        <div class="container hero-content">
-          <div class="hero-copy">
-            <p class="hero-dateline">Gold Coast · August 2027</p>
-            <span class="datum datum-hero" aria-hidden="true"></span>
-            <h1 class="hero-title" id="hero-title"><span>Where Australia’s</span> <span>fleets are proven.</span></h1>
-            <p class="hero-lead">Australia’s flagship fleet leadership and vehicle evaluation summit. Executive insight meets live side-by-side testing.</p>
-            <div class="hero-cta-row">
-              <button type="button" class="btn btn-gold btn-go" data-open-modal="partner">Request partner prospectus</button>
-              <button type="button" class="btn btn-outline-light btn-go" data-open-modal="delegate">Register to attend</button>
-            </div>
-          </div>
+      <div class="band">
+        <p class="band-title">The Proving Ground National Fleet Summit <span class="year">2027</span></p>
+        <div class="band-links">
+          <a class="action" href="fleet-summit.html#programme">View programme<svg aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+          <a class="action" href="prospectus.html">Get the prospectus (PDF)<svg aria-hidden="true"><use href="#icon-download"/></svg></a>
         </div>
       </div>
 
-      <div class="event-facts">
-        <div class="container">
-          <span class="datum datum-lg" aria-hidden="true"></span>
-          <dl class="facts-grid">
-            <div><dt>Live evaluation fleet</dt><dd><span class="fig">40-55</span> <span class="unit">vehicles</span></dd></div>
-            <div><dt>National gathering</dt><dd><span class="fig">450-600</span> <span class="unit">delegates</span></dd></div>
-            <div><dt>Buyer majority</dt><dd><span class="fig">70%</span> <span class="unit">decision-makers</span></dd></div>
-            <div><dt>Structured learning</dt><dd><span class="fig">16</span> <span class="unit">CPD hrs</span></dd></div>
-          </dl>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-light about" id="thesis" tabindex="-1" aria-labelledby="about-title">
-      <div class="container">
-        <header class="chapter-head">
-          <span class="datum" aria-hidden="true"></span>
-          <div class="chapter-head-grid">
-            <div class="chapter-primary">
-              <p class="chapter-label"><span class="chapter-no">01</span> The summit</p>
-              <h2 id="about-title">Built for the decisions that move fleets.</h2>
-            </div>
-            <div class="chapter-secondary">
-              <p class="chapter-status">Two days · Gold Coast</p>
-              <div>
-                <p class="chapter-lead">Australian fleet, finance and safety leaders are navigating the sharpest structural shift in forty years: mandatory climate reporting, tougher safety duties and a rapidly expanding field of petrol, diesel, hybrid and electric models. Multi-million-dollar vehicle decisions do not belong under fluorescent trade-hall lights.</p>
-                <a class="text-action" href="#evaluation">Inspect the evaluation scorecard</a>
-              </div>
-            </div>
-          </div>
-        </header>
-
-        <dl class="pillars">
-          <div>
-            <dt>Practitioner-led strategy</dt>
-            <dd>Two days of candid sessions with peer fleet directors, safety and compliance specialists, OEM engineers and finance leaders. Return with grounded answers on AASB S2 reporting, HVNL safety duties, FBT and four-year whole-of-life cost.</dd>
-          </div>
-          <div>
-            <dt>Seat time across the full fleet</dt>
-            <dd>Step straight out of the ballroom and behind the wheel. Compare executive transport, passenger fleets, dual-cab 4x4 utes and commercial vans across petrol, diesel, hybrid and electric powertrains on closed courses and hinterland roads.</dd>
-          </div>
-          <div>
-            <dt>One residential campus</dt>
-            <dd>Everything unfolds across a single Gold Coast championship resort estate: private OEM deal suites, twilight vehicle paddocks overlooking the fairways, and unhurried executive dinners where nobody disappears in a cab at five.</dd>
-          </div>
-        </dl>
-      </div>
-    </section>
-
-    <section class="section section-dark audience" id="audience" tabindex="-1" aria-labelledby="audience-title">
-      <div class="container">
-        <header class="chapter-head">
-          <span class="datum" aria-hidden="true"></span>
-          <div class="chapter-head-grid">
-            <div class="chapter-primary">
-              <p class="chapter-label"><span class="chapter-no">02</span> Who attends</p>
-              <h2 id="audience-title">The room where fleet budgets are set.</h2>
-            </div>
-            <div class="chapter-secondary">
-              <p class="chapter-status">Curated attendance</p>
-              <div>
-                <p class="chapter-lead">This is not an open-door expo floor. Seventy percent of the room is reserved for verified corporate, utility, mining and government leaders who specify, fund and govern Australia’s largest fleets, alongside their finance, procurement and WHS peers.</p>
-                <button type="button" class="btn btn-outline-light btn-go" data-open-modal="delegate">Register to attend</button>
-              </div>
-            </div>
-          </div>
-        </header>
-
-        <div class="mix">
-          <p class="mix-figure"><strong>70%</strong><span>Verified fleet and<br />buying leaders</span></p>
-          <p class="note">Curated capacity of 450-600 delegates across Australia and New Zealand, keeping drive rotations uncrowded and executive conversations direct.</p>
-
-          <div class="mix-bars" aria-hidden="true">
-            <div class="mix-track mix-track-buyers">
-              <div class="mix-track-head"><span>Fleet and buying leaders</span><b>70%</b></div>
-              <div class="mix-segments">
-                <span class="seg-corp" style="--grow:44"><i>44%</i></span>
-                <span class="seg-fin" style="--grow:15"><i>15%</i></span>
-                <span class="seg-pub" style="--grow:11"><i>11%</i></span>
-              </div>
-            </div>
-            <div class="mix-track mix-track-industry">
-              <div class="mix-track-head"><span>Industry, partners and speakers</span><b>30%</b></div>
-              <div class="mix-segments">
-                <span class="seg-oem" style="--grow:5"></span>
-                <span class="seg-fmo" style="--grow:19"><i>19%</i></span>
-                <span class="seg-fac" style="--grow:6"></span>
-              </div>
-            </div>
-          </div>
-
-          <dl class="mix-roles">
-            <div><dt>Corporate, utility and mining fleets</dt><dd>44%</dd></div>
-            <div><dt>Procurement, finance and sustainability</dt><dd>15%</dd></div>
-            <div><dt>Public-sector and council fleets</dt><dd>11%</dd></div>
-            <div><dt>Vehicle manufacturers and importers</dt><dd>5%</dd></div>
-            <div><dt>Fleet services, leasing and technology</dt><dd>19%</dd></div>
-            <div><dt>Speakers, regulators and trade press</dt><dd>6%</dd></div>
-          </dl>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-light programme" id="curriculum" tabindex="-1" aria-labelledby="programme-title">
-      <div class="container">
-        <header class="chapter-head">
-          <span class="datum" aria-hidden="true"></span>
-          <div class="chapter-head-grid">
-            <div class="chapter-primary">
-              <p class="chapter-label"><span class="chapter-no">03</span> Programme</p>
-              <h2 id="programme-title">Two days built to keep you moving.</h2>
-            </div>
-            <div class="chapter-secondary">
-              <p class="chapter-status">Plenary + 3 rotating cohorts</p>
-              <div>
-                <p class="chapter-lead">Big-picture sessions bring the entire room together each morning. Then delegates split into three rotating groups so every cohort gets uncrowded track time, open-road comparison drives and hands-on workshops without queuing.</p>
-                <a class="text-action" href="#pd-signoff">See CPD hours and Word approval letter</a>
-              </div>
-            </div>
-          </div>
-        </header>
-
-        <div class="prog-legend" aria-label="Session colour key">
-          <span class="legend-item tone-plenary">Full-room plenary</span>
-          <span class="legend-item tone-track">Closed-course track</span>
-          <span class="legend-item tone-road">Hinterland road drives</span>
-          <span class="legend-item tone-clinic">Applied clinics &amp; streams</span>
-          <span class="legend-item tone-night">Twilight paddock &amp; dining</span>
-        </div>
-
-        <div class="tabs-bar" role="tablist" aria-label="Summit programme">
-          <button type="button" class="tab-btn" id="day-one" role="tab" aria-selected="true" aria-controls="tab-day1"><span class="tab-name">Day 1</span><span class="tab-meta">Plenary, rotations &amp; twilight paddock</span></button>
-          <button type="button" class="tab-btn" id="day-two" role="tab" aria-selected="false" aria-controls="tab-day2" tabindex="-1"><span class="tab-name">Day 2</span><span class="tab-meta">Streams, open road &amp; shortlist</span></button>
-          <button type="button" class="tab-btn" id="cpd-details" role="tab" aria-selected="false" aria-controls="tab-cpd" tabindex="-1"><span class="tab-name">How rotations work</span><span class="tab-meta">3 cohorts · Zero queues</span></button>
-        </div>
-
-        <!-- DAY 1 -->
-        <div class="tab-panel" id="tab-day1" role="tabpanel" aria-labelledby="day-one" tabindex="0">
-          <div class="prog-flow">
-            <article class="prog-band tone-plenary">
-              <div class="prog-band-meta">
-                <p class="prog-time">08:30-10:45</p>
-                <span class="prog-badge">Full room · Mainstage</span>
-              </div>
-              <div class="prog-band-body">
-                <h3>National leadership plenary and mainstage vehicle reveals</h3>
-                <p>The entire summit opens together inside the pillarless ballroom: AASB S2 climate disclosures for applicable reporting entities, the 2026 HVNL Safety Management System standard for operators accredited under the new HVA scheme, NVES supply realities, and flagship release vehicles rolled straight onto the mainstage floor.</p>
-              </div>
-            </article>
-
-            <div class="rotation-block">
-              <div class="rotation-head">
-                <p class="prog-time">11:00-17:30</p>
-                <div>
-                  <span class="prog-badge tone-neutral">Dynamic rotation · Groups A, B &amp; C</span>
-                  <p class="rotation-sub">Delegates split into three cohorts of ~160 and cycle through all three environments across the afternoon. Every group experiences every session with zero track queues.</p>
-                </div>
-              </div>
-
-              <div class="prog-rotations">
-                <article class="prog-card tone-track">
-                  <span class="prog-tag">Rotation 01 · Track</span>
-                  <h4>Closed-course safety and handling</h4>
-                  <p>Instructor-led exercises on sealed tarmac covering emergency braking, ADAS intervention, Driver Monitoring calibration, wet-surface stability and fit-for-work handling.</p>
-                </article>
-                <article class="prog-card tone-road">
-                  <span class="prog-tag">Rotation 02 · Open road</span>
-                  <h4>Hinterland comparison drives</h4>
-                  <p>Escorted back-to-back drives departing from the resort across executive sedans, passenger fleets, dual-cab utes and commercial vans in petrol, diesel, hybrid and electric trims.</p>
-                </article>
-                <article class="prog-card tone-clinic">
-                  <span class="prog-tag">Rotation 03 · Clinics</span>
-                  <h4>Applied fleet and energy clinics</h4>
-                  <p>Working breakout rooms with fleet directors, OEM engineers and charging specialists tackling depot power, battery safety, telematics data and four-year whole-of-life modelling.</p>
-                </article>
-              </div>
-            </div>
-
-            <article class="prog-band tone-night">
-              <div class="prog-band-meta">
-                <p class="prog-time">18:30-Late</p>
-                <span class="prog-badge">Full room · Evening</span>
-              </div>
-              <div class="prog-band-body">
-                <h3>Twilight paddock showcase and executive dinner</h3>
-                <p>Forty to fifty-five floodlit vehicles line the lawns overlooking the fairways at dusk, leading into a seated gala dinner where fleet leaders, OEM executives and engineers continue the day’s conversations.</p>
-              </div>
-            </article>
-          </div>
-        </div>
-
-        <!-- DAY 2 -->
-        <div class="tab-panel" id="tab-day2" role="tabpanel" aria-labelledby="day-two" tabindex="0" hidden>
-          <div class="prog-flow">
-            <div class="rotation-block">
-              <div class="rotation-head">
-                <p class="prog-time">08:45-11:00</p>
-                <div>
-                  <span class="prog-badge tone-neutral">Parallel streams · Choose your remit</span>
-                  <p class="rotation-sub">Three focused working rooms running in parallel so finance, safety and public-sector leads go deep on their own priorities.</p>
-                </div>
-              </div>
-
-              <div class="prog-rotations">
-                <article class="prog-card tone-road">
-                  <span class="prog-tag">Stream A · Finance &amp; ESG</span>
-                  <h4>Whole-of-life costing, FBT and residuals</h4>
-                  <p>Practical four-year total cost comparisons across ICE, hybrid, PHEV and electric models, financing structures, disposal timing and Scope 1-3 reporting workflows.</p>
-                </article>
-                <article class="prog-card tone-track">
-                  <span class="prog-tag">Stream B · Safety &amp; WHS</span>
-                  <h4>Chain of Responsibility and HVNL 2026</h4>
-                  <p>Real-world case reviews led by compliance specialists and peer safety directors covering Safety Management Systems, grey-fleet duty of care and incident governance.</p>
-                </article>
-                <article class="prog-card tone-clinic">
-                  <span class="prog-tag">Stream C · Public &amp; Utility</span>
-                  <h4>Council, mining and essential-fleet strategy</h4>
-                  <p>Tender engineering, regional range and towing constraints, fit-for-purpose ute and van fitouts, and staged depot transition across multi-site operations.</p>
-                </article>
-              </div>
-            </div>
-
-            <div class="rotation-block">
-              <div class="rotation-head">
-                <p class="prog-time">11:15-14:30</p>
-                <div>
-                  <span class="prog-badge tone-neutral">Dynamic rotation · Second-pass drives &amp; briefings</span>
-                  <p class="rotation-sub">Delegates return to their shortlisted vehicles on the open road and step into pre-booked technical briefings in the private suites.</p>
-                </div>
-              </div>
-
-              <div class="prog-rotations prog-rotations-two">
-                <article class="prog-card tone-road">
-                  <span class="prog-tag">Open road · Final comparison</span>
-                  <h4>Shortlist head-to-head drives</h4>
-                  <p>Targeted back-to-back drives on the vehicles that made your Day 1 cut, completing final rubric scores across ride comfort, cabin ergonomics, payload and driver acceptance.</p>
-                </article>
-                <article class="prog-card tone-plenary-soft">
-                  <span class="prog-tag">Private suites · By mutual opt-in</span>
-                  <h4>Direct OEM and specialist briefings</h4>
-                  <p>Pre-booked technical consultations with manufacturer product leads, fleet management partners, leasing teams and charging engineers.</p>
-                </article>
-              </div>
-            </div>
-
-            <article class="prog-band tone-plenary">
-              <div class="prog-band-meta">
-                <p class="prog-time">14:45-16:30</p>
-                <span class="prog-badge">Full room · Closing roundtable</span>
-              </div>
-              <div class="prog-band-body">
-                <h3>Boardroom replacement lab and buyer scorecard debrief</h3>
-                <p>The entire room reconvenes with peer CFOs and fleet directors to distil two days of scores, pricing realities and operational insights into a board-ready 2027-2030 fleet shortlist.</p>
-              </div>
-            </article>
-          </div>
-        </div>
-
-        <!-- TAB 3: HOW ROTATIONS WORK -->
-        <div class="tab-panel" id="tab-cpd" role="tabpanel" aria-labelledby="cpd-details" tabindex="0" hidden>
-          <p class="programme-summary">Three simultaneous cohorts keep every rotation moving with zero queues</p>
-          <div class="matrix-wrap" tabindex="0" role="region" aria-label="Day 1 cohort rotation matrix">
-            <table class="rotation-matrix">
-              <thead>
-                <tr>
-                  <th>Day 1 block</th>
-                  <th>Group A (~160)</th>
-                  <th>Group B (~160)</th>
-                  <th>Group C (~160)</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td class="mat-time">08:30-10:45</td>
-                  <td colspan="3" class="mat-cell tone-plenary-cell"><strong>Full room together:</strong> National Leadership Plenary &amp; Mainstage Vehicle Reveals</td>
-                </tr>
-                <tr>
-                  <td class="mat-time">11:00-12:45</td>
-                  <td class="mat-cell tone-track-cell"><strong>Closed-Course Track</strong><span>Safety, ADAS &amp; braking</span></td>
-                  <td class="mat-cell tone-road-cell"><strong>Hinterland Drives</strong><span>Full-breadth road loops</span></td>
-                  <td class="mat-cell tone-clinic-cell"><strong>Applied Clinics</strong><span>TCO, charging &amp; data</span></td>
-                </tr>
-                <tr>
-                  <td class="mat-time">13:45-15:30</td>
-                  <td class="mat-cell tone-road-cell"><strong>Hinterland Drives</strong><span>Full-breadth road loops</span></td>
-                  <td class="mat-cell tone-clinic-cell"><strong>Applied Clinics</strong><span>TCO, charging &amp; data</span></td>
-                  <td class="mat-cell tone-track-cell"><strong>Closed-Course Track</strong><span>Safety, ADAS &amp; braking</span></td>
-                </tr>
-                <tr>
-                  <td class="mat-time">15:45-17:30</td>
-                  <td class="mat-cell tone-clinic-cell"><strong>Applied Clinics</strong><span>TCO, charging &amp; data</span></td>
-                  <td class="mat-cell tone-track-cell"><strong>Closed-Course Track</strong><span>Safety, ADAS &amp; braking</span></td>
-                  <td class="mat-cell tone-road-cell"><strong>Hinterland Drives</strong><span>Full-breadth road loops</span></td>
-                </tr>
-                <tr>
-                  <td class="mat-time">18:30-Late</td>
-                  <td colspan="3" class="mat-cell tone-night-cell"><strong>Full room together:</strong> Twilight Paddock Showcase &amp; Executive Dinner</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          <p class="outside-programme">Every delegate experiences the same plenary, track runs, hinterland comparison loops and applied clinics, simply in a staggered order so vehicles and instructors stay uncrowded.</p>
-        </div>
-
-        <!-- SEPARATE PROFESSIONAL DEVELOPMENT & EMPLOYER SIGN-OFF CALLOUT -->
-        <aside class="pd-band" id="pd-signoff" aria-labelledby="pd-title">
-          <span class="datum" aria-hidden="true"></span>
-          <div class="pd-grid">
-            <div class="pd-main">
-              <p class="pd-kicker">Professional development &amp; employer sign-off</p>
-              <h3 id="pd-title">Up to 16 verifiable CPD hours, backed by a ready-to-edit Word letter.</h3>
-              <p>While the summit is designed around seat time and practical peer learning, the two-day technical agenda is also structured to count toward continuing professional development (8.5 hours on Day 1 and 7.5 hours on Day 2). Delegates receive an itemised Certificate of Attendance recording eligible contact hours actually attended. Meals, social networking and the twilight reception sit outside CPD hours.</p>
-            </div>
-            <div class="pd-actions">
-              <div class="pd-stat"><strong>16</strong><span>Structured CPD hours<br />across two days</span></div>
-              <div class="pd-buttons">
-                <a class="btn btn-gold btn-go" href="the-proving-ground-approval-letter.docx" download="the-proving-ground-approval-letter.docx">Download Word letter (.docx)</a>
-                <button type="button" class="btn btn-outline-light btn-go" id="openBusinessCase">Preview letter</button>
-              </div>
-            </div>
-          </div>
-        </aside>
-      </div>
-    </section>
-
-    <section class="section section-dark experience" id="experience" tabindex="-1" aria-labelledby="experience-title">
-      <div class="container">
-        <header class="chapter-head">
-          <span class="datum" aria-hidden="true"></span>
-          <div class="chapter-head-grid">
-            <div class="chapter-primary">
-              <p class="chapter-label"><span class="chapter-no">04</span> The experience</p>
-              <h2 id="experience-title">Drive the field by afternoon.<br />Settle the shortlist by dusk.</h2>
-            </div>
-            <div class="chapter-secondary">
-              <p class="chapter-status">Gold Coast resort campus</p>
-              <p class="chapter-lead">One destination uniting a pillarless mainstage, closed-course safety tarmac, Gold Coast hinterland evaluation loops and twilight paddock hospitality, engineered so every hour on site counts.</p>
-            </div>
-          </div>
-        </header>
-      </div>
-
-      <figure class="feature-photo">
-        <picture>
-          <source type="image/webp" srcset="assets/drive-practicum.webp" />
-          <img src="assets/drive-practicum.jpg" width="1376" height="768" loading="lazy" alt="Three fleet vehicles driving in convoy along a sunlit Gold Coast hinterland road." />
-        </picture>
-        <figcaption>Concept imagery · Gold Coast hinterland comparative drive loop</figcaption>
-      </figure>
-
-      <div class="container">
-        <div class="evaluation-layout" id="evaluation" tabindex="-1">
-          <div class="evaluation-copy">
-            <h3 class="section-subtitle">One common scorecard across every class and marque.</h3>
-            <p>Brochure claims evaporate the moment competing vehicles run the same wet-braking lane and the same hinterland climb twenty minutes apart. From executive sedans and passenger wagons to dual-cab utes and commercial vans across diesel, hybrid and electric powertrains, every delegate scores their drives against one weighted rubric.</p>
-            <p>Closed-course exercises test emergency braking, ADAS calibration and low-speed control. Open-road loops expose cabin ergonomics, payload practicality, visibility and real driver acceptance.</p>
-          </div>
-          <div class="scorecard">
-            <span class="datum" aria-hidden="true"></span>
-            <p class="scorecard-title">Evaluation scorecard <span>Default weighting</span></p>
-            <dl>
-              <div><dt>Safety and driver assistance</dt><dd>25%</dd></div>
-              <div><dt>Payload and fitness for work</dt><dd>25%</dd></div>
-              <div><dt>Whole-of-life cost and emissions</dt><dd>20%</dd></div>
-              <div><dt>Drivability and driver acceptance</dt><dd>15%</dd></div>
-              <div><dt>Energy, range and charging</dt><dd>15%</dd></div>
-            </dl>
-          </div>
-        </div>
-
-        <div class="campus-gallery">
+      <div class="stories">
+        <section class="story arrival" id="drive-days" aria-labelledby="drive-days-title">
           <figure>
-            <picture>
-              <source type="image/webp" srcset="assets/stage-reveal.webp" />
-              <img src="assets/stage-reveal.jpg" width="1376" height="768" loading="lazy" alt="A flagship SUV staged beside a widescreen presentation wall inside a dark conference ballroom." />
-            </picture>
-            <figcaption>
-              <span class="photo-credit">Concept imagery · Mainstage plenary and indoor vehicle showcase</span>
-              <h3>Engineering in the spotlight</h3>
-              <p>Key release vehicles roll straight onto the ballroom floor, pairing candid OEM engineering briefings with executive fleet debate in a single room.</p>
-            </figcaption>
+            <img src="assets/keys.webp" width="1672" height="941" loading="lazy" decoding="async" alt="Illustration of a couple choosing which car to try first">
+            <figcaption>Concept illustration</figcaption>
           </figure>
-          <figure>
-            <picture>
-              <source type="image/webp" srcset="assets/hospitality-terrace.webp" />
-              <img src="assets/hospitality-terrace.jpg" width="1376" height="768" loading="lazy" alt="Fleet leaders and engineers talking beside floodlit display vehicles on a golf-resort terrace at dusk." />
-            </picture>
-            <figcaption>
-              <span class="photo-credit">Concept imagery · Twilight paddock reception</span>
-              <h3>Conversations that don’t end at five</h3>
-              <p>As the sun drops behind the hinterland, the vehicle paddock opens onto the terrace for unhurried conversations between fleet directors, engineers and executive partners.</p>
-            </figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
+          <div>
+            <h2 id="drive-days-title">Which one first?</h2>
+            <p class="blurb">Bring the pram and try it in each boot. Set the seat where you like it. See how much room is left behind you.</p>
+            <a class="action" href="drive-days.html">How drive days work<svg aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+          </div>
+        </section>
 
-    <section class="section section-light partners" id="partners" tabindex="-1" aria-labelledby="partners-title">
-      <div class="container">
-        <header class="chapter-head">
-          <span class="datum" aria-hidden="true"></span>
-          <div class="chapter-head-grid">
-            <div class="chapter-primary">
-              <p class="chapter-label"><span class="chapter-no">05</span> Partners and vehicle manufacturers</p>
-              <h2 id="partners-title">Put your metal in buyers’ hands while the shortlist is open.</h2>
-            </div>
-            <div class="chapter-secondary">
-              <p class="chapter-status">2027 Founding Partnerships</p>
-              <p class="chapter-lead">Trade shows hand you business cards from browsers. The Proving Ground puts your vehicles, engineers and fleet team directly beside Australia’s highest-value buyers while they actively compare models for 2027-2030 replacement cycles. Buyer introductions are strictly by mutual opt-in.</p>
+        <div class="datum" aria-hidden="true"></div>
+
+        <section class="story visit" id="workplace" aria-labelledby="workplace-title">
+          <div>
+            <h2 id="workplace-title"><a href="workplace-visits.html">Test drives at <br>your workplace</a></h2>
+            <p class="blurb">Let the people who drive your fleet try the cars you’re considering, right outside the office or depot.</p>
+            <div class="story-actions">
+              <a class="action" href="workplace-visits.html">See an example visit<svg aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+              <a class="action" href="#workplace-enquiry">Request a workplace visit<svg aria-hidden="true"><use href="#icon-arrow"/></svg></a>
             </div>
           </div>
-        </header>
+          <img src="assets/workplace.webp" width="1600" height="1067" loading="lazy" decoding="async" alt="A red Kia EV6 outside an office building">
+        </section>
+      </div>
 
-        <div class="partner-list">
-          <article>
-            <div class="partner-name"><h3>Founding partner</h3><p class="partner-audience">OEM, fleet services or energy major</p></div>
-            <p class="partner-offer">Headline summit recognition, mainstage customer fleet case study, private executive deal suite, mutual opt-in buyer introductions and the full anonymised benchmark report.</p>
-            <p class="partner-status">Founding allocation <span>Strictly <b>3</b> places</span></p>
-          </article>
-          <article>
-            <div class="partner-name"><h3>Vehicle evaluation partner</h3><p class="partner-audience">Vehicle manufacturers and importers</p></div>
-            <p class="partner-offer">Dedicated paddock staging for 4-6 evaluation vehicles across your key fleet segments, scheduled buyer drive rotations and model-level anonymised scorecard insights.</p>
-            <p class="partner-status">OEM allocation <span>Up to <b>6</b> marques</span></p>
-          </article>
-          <article>
-            <div class="partner-name"><h3>Technical experience partner</h3><p class="partner-audience">Charging, telematics and fleet technology</p></div>
-            <p class="partner-offer">Live technical demonstration bay or naming rights to an evaluation zone or twilight reception, backed by pre-booked opt-in technical consultations.</p>
-            <p class="partner-status">Category allocation <span>Up to <b>6</b> partners</span></p>
-          </article>
-          <article>
-            <div class="partner-name"><h3>Exhibition partner</h3><p class="partner-audience">Fleet products, finance and services</p></div>
-            <p class="partner-offer">Turnkey architectural pavilion space inside the central hospitality hub, executive delegate passes and opt-in buyer meeting scheduling.</p>
-            <p class="partner-status">Pavilion allocation <span>Up to <b>14</b> partners</span></p>
-          </article>
+      <section id="fleet-summit" aria-labelledby="fleet-summit-title">
+        <div class="coast">
+          <img src="assets/royal-pines.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Sunlight across the lake and fairway at RACV Royal Pines Resort">
+          <h2 id="fleet-summit-title"><a href="fleet-summit.html"><span class="event-brand">The Proving Ground</span> National <br>Fleet Summit</a></h2>
+          <p class="meta">
+            <svg aria-hidden="true"><use href="#icon-datum"/></svg>
+            Gold Coast, Queensland · 2027
+          </p>
         </div>
-
-        <div class="partner-action">
-          <span class="datum" aria-hidden="true"></span>
-          <div class="partner-action-grid">
-            <p>Request the 2027 Partner Prospectus for full tier entitlements, vehicle staging mechanics and founding partner rates.</p>
-            <button type="button" class="btn btn-gold btn-go" data-open-modal="partner">Request partner prospectus</button>
+        <div class="fleetnote">
+          <p>Our first choices for opening day are Norwell Motorplex for supervised drives and RACV Royal Pines Resort for championship golf. Dates and venues are subject to confirmation.</p>
+          <div class="summit-actions">
+            <a class="action" href="fleet-summit.html">Explore the summit<svg aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+            <a class="action" href="#summit-updates">Get summit updates<svg aria-hidden="true"><use href="#icon-arrow"/></svg></a>
           </div>
         </div>
-      </div>
-    </section>
-  </main>
+      </section>
 
-  <footer class="site-footer">
-    <div class="container">
-      <span class="datum datum-lg" aria-hidden="true"></span>
-      <div class="footer-grid">
-        <div class="footer-brand">
-          <img class="footer-logo" src="assets/logo-m4-dark.svg" width="720" height="142" alt="The Proving Ground" />
-          <p>Gold Coast, Queensland<br />August 2027</p>
-        </div>
+      <section class="story night" id="launches" aria-labelledby="launches-title">
+        <img src="assets/launch.webp" width="2400" height="1601" loading="lazy" decoding="async" alt="A white Polestar 4 against dark concrete">
         <div>
-          <h2>Contact</h2>
-          <a class="footer-link" href="mailto:partners@theprovingground.au">partners@theprovingground.au</a>
-          <a class="footer-link" href="mailto:delegates@theprovingground.au">delegates@theprovingground.au</a>
+          <h2 id="launches-title"><a href="launches.html">The first drive</a></h2>
+          <p class="blurb">Give fleet buyers, journalists or customers a first drive of your new model.</p>
+          <div class="story-actions">
+            <a class="action" href="launches.html">See an example launch<svg aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+            <a class="action" href="#launch-enquiry">Discuss a launch<svg aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+          </div>
         </div>
-        <div>
-          <h2>Resources</h2>
-          <a class="footer-link" href="the-proving-ground-approval-letter.docx" download="the-proving-ground-approval-letter.docx">Employer approval letter (.docx)</a>
-          <a class="footer-link" href="#curriculum">Summit programme</a>
-        </div>
-        <p class="footer-note">Inaugural 2027 Gold Coast summit. Confirmed dates, venue details, institute endorsements and final partner allocations are issued upon formal prospectus and registration release.</p>
-      </div>
-    </div>
-  </footer>
+      </section>
+    </main>
 
-  <dialog class="dialog enquiry-dialog" id="enquiryModal" aria-labelledby="modalTitle">
-    <div class="dialog-inner">
-      <header class="dialog-header">
-        <h2 id="modalTitle">Request partner prospectus</h2>
-        <button type="button" class="dialog-close" data-close-dialog autofocus>Close</button>
-      </header>
-      <span class="datum" aria-hidden="true"></span>
-      <div class="modal-switch" role="group" aria-label="Enquiry type">
-        <button type="button" class="switch-btn" data-mode="partner" aria-pressed="true">Partner or OEM</button>
-        <button type="button" class="switch-btn" data-mode="delegate" aria-pressed="false">Attendee</button>
-        <button type="button" class="switch-btn" data-mode="media" aria-pressed="false">Speaker or media</button>
+    <footer class="closing" id="partners">
+      <div class="datum" aria-hidden="true"></div>
+      <div class="signoff">
+        <a class="logo" href="#top">
+          <img src="assets/logo-m4-dark.svg" width="720" height="142" alt="The Proving Ground, back to top">
+        </a>
+        <div class="closing-links">
+          <a class="action" href="partners.html">Partnerships</a>
+          <a class="action" href="prospectus.html">Get the prospectus (PDF)<svg aria-hidden="true"><use href="#icon-download"/></svg></a>
+          <a class="action" href="#partner-enquiry">Partner enquiries<svg aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+        </div>
       </div>
-      <p class="dialog-intro" id="modalSub">Receive the 2027 Partner Prospectus, founding tier availability and vehicle staging brief.</p>
-      <form id="enquiryForm" class="modal-form">
-        <div class="form-row">
-          <label>Full name <input name="name" autocomplete="name" required /></label>
-          <label>Role or title <input name="role" autocomplete="organization-title" required /></label>
-        </div>
-        <div class="form-row">
-          <label>Organisation <input name="org" autocomplete="organization" required /></label>
-          <label>Work email <input type="email" name="email" autocomplete="email" required /></label>
-        </div>
-        <label><span id="dynamicFieldLabel">Partner category (optional)</span><input name="interest" id="interestInput" /></label>
-        <label>Notes (optional) <textarea name="notes" rows="2"></textarea></label>
-        <div class="dialog-actions">
-          <button type="submit" class="btn btn-dark">Open email draft</button>
-          <button type="button" class="btn btn-outline-dark" id="copyDraft">Copy draft</button>
-        </div>
-        <p class="form-note">Review and send the message in your own email app. You can also copy the draft here.</p>
-        <p class="draft-status" id="draftStatus" role="status"></p>
-        <label id="draftPanel" hidden>Draft for manual copy
-          <textarea id="draftPreview" rows="6" readonly></textarea>
+      <div class="legal-footer">
+        <p>© The Proving Ground · Carcanvas Pty Ltd · <span style="white-space:nowrap">ABN 99 673 731 934</span></p>
+        <nav aria-label="Information">
+          <a href="partners.html#contact">Contact</a>
+          <a href="privacy.html">Privacy</a>
+          <a href="terms.html">Website terms</a>
+        </nav>
+      </div>
+    </footer>
+  </div>
+
+  <div id="enquiries">
+    <section class="panel" id="drive-alerts" tabindex="-1">
+      <h2 id="drive-alerts-title">Get local drive alerts</h2>
+      <p>Which cars would you like to drive? Ask for an email when a matching drive day opens near you.</p>
+      <template data-message="Please email me when I can drive these cars near my postcode. This request is for drive day alerts only.">
+        <label>Postcode
+          <input name="Postcode" inputmode="numeric" autocomplete="postal-code" required pattern="[0-9]{4}" maxlength="4" title="Enter a four-digit Australian postcode">
         </label>
+        <label>Cars you want to drive
+          <input name="Cars" required pattern=".*\S.*" maxlength="160" placeholder="Make, model and grade">
+        </label>
+        <p class="fine">This asks for local alerts only. It doesn’t book a drive or request a dealer call. You can ask us to stop alerts by email.</p>
+      </template>
+      <p class="direct">Email <a href="mailto:delegates@theprovingground.au?subject=Local%20drive%20alerts">delegates@theprovingground.au</a></p>
+      <a class="return" href="#top">Back to the homepage</a>
+    </section>
+
+    <section class="panel" id="workplace-enquiry" tabindex="-1">
+      <h2 id="workplace-enquiry-title">Request a workplace visit</h2>
+      <p>Tell us where your team works and what they need to try. We can discuss vehicle options, timing and space for a visit.</p>
+      <template data-message="I’d like to discuss a drive day at our workplace.">
+        <label>Organisation
+          <input name="Organisation" autocomplete="organization" maxlength="100" required pattern=".*\S.*">
+        </label>
+        <label>Suburb or postcode
+          <input name="Location" maxlength="80" required pattern=".*\S.*">
+        </label>
+        <label>Vehicles and team size (optional)
+          <textarea name="Visit details" rows="3" maxlength="400"></textarea>
+        </label>
+      </template>
+      <p class="direct">Email <a href="mailto:partners@theprovingground.au?subject=Workplace%20visit">partners@theprovingground.au</a></p>
+      <a class="return" href="#top">Back to the homepage</a>
+    </section>
+
+    <section class="panel" id="summit-updates" tabindex="-1">
+      <h2 id="summit-updates-title">Get summit updates</h2>
+      <p>Ask for an email when dates, venues and registration details are available for The Proving Ground National Fleet Summit.</p>
+      <template data-message="Please email me when you confirm the dates, venues and registration details for The Proving Ground National Fleet Summit 2027.">
+        <label>Organisation (optional)
+          <input name="Organisation" autocomplete="organization" maxlength="100">
+        </label>
+        <p class="fine">This is an update request. You can decide whether to register once the details are available.</p>
+      </template>
+      <p class="direct">Email <a href="mailto:delegates@theprovingground.au?subject=The%20Proving%20Ground%20National%20Fleet%20Summit%202027%20updates">delegates@theprovingground.au</a></p>
+      <a class="return" href="#top">Back to the homepage</a>
+    </section>
+
+    <section class="panel" id="launch-enquiry" tabindex="-1">
+      <h2 id="launch-enquiry-title">Discuss a launch</h2>
+      <p>Tell us who you’d like to put behind the wheel, where and when.</p>
+      <template data-message="I’d like to discuss a vehicle launch with The Proving Ground.">
+        <label>Organisation
+          <input name="Organisation" autocomplete="organization" maxlength="100" required pattern=".*\S.*">
+        </label>
+        <label>Guests, location and timing
+          <textarea name="Launch brief" rows="3" maxlength="450" required></textarea>
+        </label>
+        <p class="fine">You can leave confidential model details out of your first enquiry.</p>
+      </template>
+      <p class="direct">Email <a href="mailto:partners@theprovingground.au?subject=Vehicle%20launch">partners@theprovingground.au</a></p>
+      <a class="return" href="#top">Back to the homepage</a>
+    </section>
+
+    <section class="panel" id="partner-enquiry" tabindex="-1">
+      <h2 id="partner-enquiry-title">Partner with us</h2>
+      <p>Talk to Jasmin Holmes, Event Manager at The Proving Ground, about a drive day, a workplace visit or a display at the summit.</p>
+      <template data-message="I’d like to discuss a partnership with The Proving Ground. Please let me know which options would suit my team.">
+        <label>Organisation
+          <input name="Organisation" autocomplete="organization" maxlength="100" required pattern=".*\S.*">
+        </label>
+        <label>What interests you?
+          <select name="Interest" required>
+            <option value="">Choose an option</option>
+            <option>Weekend drive days</option>
+            <option>Workplace visits</option>
+            <option>The Proving Ground National Fleet Summit</option>
+            <option>Vehicle launches</option>
+            <option>Several events</option>
+          </select>
+        </label>
+        <label>What would you like to achieve? (optional)
+          <textarea name="Objectives" rows="2" maxlength="360"></textarea>
+        </label>
+        <p class="fine">We set the programme independently and only introduce guests who ask to meet you.</p>
+      </template>
+      <p class="direct">Email <a href="mailto:partners@theprovingground.au?subject=Partnership%20enquiry">partners@theprovingground.au</a></p>
+      <a class="return" href="#top">Back to the homepage</a>
+    </section>
+  </div>
+
+  <dialog id="enquiry-dialog">
+    <div class="panel-body">
+      <button type="button" class="dismiss" aria-label="Close" autofocus>
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
+          <path d="M3 3L17 17M3 17L17 3" stroke="currentColor" stroke-width="1.6"/>
+        </svg>
+      </button>
+      <div id="panel-content"></div>
+      <form id="enquiry-form" method="dialog" hidden>
+        <div id="request-fields"></div>
+        <label>Reply email
+          <input type="email" name="Reply email" autocomplete="email" required maxlength="150">
+        </label>
+        <p class="fine">Review your request here, then send it to The Proving Ground from your email app. We receive your details when you send the email. <a href="privacy.html#email-enquiries">How we use your details</a>.</p>
+        <button class="panel-action" type="submit">Review email</button>
       </form>
-    </div>
-  </dialog>
-
-  <dialog class="dialog approval-dialog" id="businessCaseModal" aria-labelledby="approvalDialogTitle">
-    <div class="dialog-inner">
-      <header class="dialog-header no-print">
-        <h2 id="approvalDialogTitle">Employer approval letter</h2>
-        <button type="button" class="dialog-close" data-close-dialog autofocus>Close</button>
-      </header>
-      <article class="letter" aria-labelledby="letter-title">
-        <header class="letter-masthead">
-          <div><img class="letter-logo" src="assets/logo-m4-light.svg" width="720" height="142" alt="The Proving Ground" /></div>
-          <p>Gold Coast, Queensland<br />August 2027</p>
-        </header>
-        <h3 class="letter-title" id="letter-title">Delegate approval and CPD request</h3>
-        <p><strong>To</strong> [Manager or executive approver]<br /><strong>From</strong> [Name, role and business unit]</p>
-        <p>I am requesting approval to attend The Proving Ground on the Gold Coast in August 2027, Australia’s two-day national fleet leadership, governance and comparative vehicle evaluation summit.</p>
-        <p>Over two days, the summit brings together fleet, procurement, finance and safety leaders for structured technical education alongside live back-to-back testing across executive transport, passenger fleets, dual-cab utes and commercial vehicles across petrol, diesel, hybrid and electric powertrains. The programme is structured to deliver up to 16 verifiable hours of continuing professional development, backed by an itemised Certificate of Attendance recording eligible contact hours attended.</p>
-        <h4>Two-day programme summary</h4>
-        <dl class="letter-schedule">
-          <div><dt>Day 1 · National governance plenary, closed-course safety testing, hinterland comparison drives and technical clinics (rotating cohorts)</dt><dd>8.5 hrs</dd></div>
-          <div><dt>Day 2 · Specialist finance, safety and public-sector streams, open-road vehicle rotations and 2027-2030 business case lab</dt><dd>7.5 hrs</dd></div>
-        </dl>
-        <p>Governance sessions cover AASB S2 climate disclosures for applicable reporting entities, the 2026 HVNL Safety Management System standard for heavy-vehicle operators accredited under the new HVA scheme, whole-of-life fleet costing and multi-powertrain replacement planning.</p>
-        <h4>Practical deliverables I will bring back</h4>
-        <ul>
-          <li>A rubric-scored shortlist across executive, passenger, dual-cab ute and commercial vehicles tested back-to-back for our 2027-2030 replacement cycle.</li>
-          <li>A whole-of-life cost, safety and regulatory compliance readiness brief tailored for internal leadership sign-off.</li>
-          <li>An itemised Certificate of Attendance documenting eligible CPD contact hours attended for professional body logging.</li>
-        </ul>
-        <p class="letter-note">The core two-day delegate pass covers technical education and structured vehicle evaluation. Optional hospitality and pre-summit networking golf sit separately and are excluded from CPD hours. Confirmed dates, venue details and delegate pass rates issue ahead of formal registration.</p>
-      </article>
-      <div class="dialog-actions no-print">
-        <a class="btn btn-dark" href="the-proving-ground-approval-letter.docx" download="the-proving-ground-approval-letter.docx">Download Word (.docx)</a>
-        <button type="button" class="btn btn-outline-dark" id="printLetterBtn">Print letter</button>
-        <button type="button" class="btn btn-outline-dark" id="copyLetter">Copy text</button>
+      <div id="review" hidden>
+        <label>Your email draft
+          <textarea id="draft" rows="8" readonly></textarea>
+        </label>
+        <p class="fine">Open your email app and send the message, or copy these details into a new email. You haven’t sent anything yet.</p>
+        <div class="panel-links">
+          <a id="compose" class="panel-action">Open email app</a>
+          <button type="button" id="copy">Copy details</button>
+          <button type="button" id="edit">Edit request</button>
+        </div>
+        <p class="fine" id="copy-status" role="status"></p>
       </div>
-      <p class="draft-status no-print" id="letterStatus" role="status"></p>
     </div>
   </dialog>
-
-  <script src="app.js"></script>
+  <script defer src="app.js"></script>
 </body>
 </html>

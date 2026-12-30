@@ -1,0 +1,1411 @@
+/* The Proving Ground detail pages: drive days, workplace visits,
+   fleet summit, launches and partners.
+   Loads after styles.css and enquiries.css. Everything is scoped to
+   .detail. Section rules hang off .hero, .ground, .reveal-run and .onward
+   so they stay clear of the shared programme, layout and opportunities. */
+
+.detail {
+  --size: clamp(16px, 1.5vw, 20px);
+  --space: clamp(54px, 7.2vw, 124px);
+  --rule-dark: #e4bc7b66;
+  --rule-light: #865c2f73;
+  --rule: var(--rule-dark);
+}
+
+:where(.detail) :where(.hero, .ground, .reveal-run) :where(h3, ul, ol, dl, dt, dd) {
+  margin: 0;
+  padding: 0;
+}
+
+:where(.detail) :where(.ground, .reveal-run) :where(ul, ol) {
+  list-style: none;
+}
+
+:where(.detail) :where(.ground, .reveal-run) :where(h3, dt) {
+  font: 640 1.22em/1.18 var(--font-display);
+  letter-spacing: -.026em;
+  text-wrap: balance;
+}
+
+:where(.detail) :where(.ground, .reveal-run) :where(p, li, dd) {
+  text-wrap: pretty;
+}
+
+/* Current page in the menu, underlined with the stepped line from the logo. */
+
+.detail .navigation a:first-child:not([aria-current], :hover) {
+  color: inherit;
+}
+
+.detail .navigation a[aria-current="page"] {
+  color: var(--brass);
+  background:
+    linear-gradient(currentColor, currentColor) 0 calc(100% - 8px) / 62% 1.5px no-repeat,
+    linear-gradient(currentColor, currentColor) 100% calc(100% - 5px) / 38% 1.5px no-repeat;
+}
+
+/* Openings. Each page has its own arrangement around its photograph. */
+
+.detail .hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--night);
+  color: var(--bone);
+}
+
+.detail .hero > img {
+  display: block;
+  object-fit: cover;
+}
+
+.detail .hero .blurb {
+  max-width: 29em;
+  margin-top: .85em;
+}
+
+.detail .hero .meta {
+  font-size: clamp(15px, 1.5vw, 20px);
+}
+
+.detail .hero h1 + .meta {
+  margin-top: 1.5em;
+}
+
+.detail .hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.1em 2em;
+  margin-top: 1.55em;
+}
+
+.detail .hero-actions .action {
+  margin-top: 0;
+}
+
+.detail .hero .action,
+.detail .ground .action {
+  max-width: 100%;
+  font-size: clamp(15px, 1.4vw, 19px);
+}
+
+.detail .download svg {
+  width: 1.3em;
+}
+
+/* Keep neighbouring tap areas apart when actions wrap. */
+.detail .hero-actions .action::after {
+  inset: -8px 0;
+}
+
+.detail .hero-actions .primary::after {
+  inset: 0;
+}
+
+/* Drive days: full picture, with the road leading away from the words. */
+
+.detail .hero-road {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: clamp(520px, 53vw, 1000px);
+  padding: clamp(120px, 12vw, 220px) var(--pad) clamp(40px, 5vw, 92px);
+}
+
+.detail .hero-road > img,
+.detail .hero-coast > img {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+}
+
+.detail .hero-road > img {
+  object-position: 60% 82%;
+}
+
+.detail .hero-road::after,
+.detail .hero-side::after,
+.detail .hero-stage::after,
+.detail .hero-coast::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.detail .hero-road::after {
+  background:
+    linear-gradient(180deg, #0a130fd9, transparent 27%),
+    linear-gradient(90deg, #0a130fe8, #0a130fc7 35%, #0a130f36 67%, transparent);
+}
+
+.detail .hero-road .hero-copy {
+  width: 50%;
+}
+
+/* Workplace visits: the car stays to the right of the copy. */
+
+.detail .hero-side {
+  display: flex;
+  align-items: flex-end;
+  min-height: clamp(520px, 52vw, 980px);
+  padding: clamp(120px, 11vw, 210px) var(--pad) clamp(40px, 5vw, 92px);
+}
+
+.detail .hero-side > img {
+  position: absolute;
+  inset: 0 0 0 auto;
+  z-index: -2;
+  width: 84%;
+  height: 100%;
+  object-position: 68% 82%;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 34%);
+  mask-image: linear-gradient(90deg, transparent, #000 34%);
+}
+
+.detail .hero-side::after {
+  background:
+    linear-gradient(180deg, #0a130ff5, #0a130fc7 13%, transparent 31%),
+    linear-gradient(90deg, #0d1511 14%, #0d1511b8 32%, transparent 49%);
+}
+
+.detail .hero-side .hero-copy {
+  width: 39%;
+}
+
+.detail .hero-side h1 {
+  max-width: 6.5em;
+  font-size: clamp(38px, 5.5vw, 92px);
+}
+
+/* Launches: the car takes the stage and the words sit in front of it. */
+
+.detail .hero-stage > img {
+  position: relative;
+  z-index: -2;
+  width: min(100%, 1728px);
+  height: auto;
+  margin-inline: auto;
+  aspect-ratio: 1440 / 600;
+  object-position: 50% 50%;
+}
+
+.detail .hero-stage::after {
+  background: linear-gradient(180deg, #0a130fe0, #0a130f80 8vw, transparent 15vw);
+}
+
+.detail .hero-stage .hero-copy {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  gap: 5%;
+  align-items: start;
+  padding: clamp(24px, 2.4vw, 44px) var(--pad) clamp(44px, 5vw, 92px);
+}
+
+.detail .hero-stage h1 {
+  font-size: clamp(42px, 6.9vw, 112px);
+}
+
+.detail .hero-stage .action {
+  margin-top: 1.25em;
+}
+
+/* Fleet summit: the skyline sits above and the words sit over the water. */
+
+.detail .hero-coast {
+  display: flex;
+  align-items: flex-end;
+  min-height: clamp(560px, 56vw, 1040px);
+  padding: clamp(120px, 14vw, 280px) var(--pad) clamp(40px, 4.4vw, 84px);
+}
+
+.detail .hero-coast > img {
+  object-position: 42% 50%;
+}
+
+.detail .hero-coast::after {
+  background:
+    linear-gradient(180deg, #0a1510ef, #0a1510ad 12%, transparent 34%),
+    linear-gradient(0deg, #07130ff2, #07130fcc 32%, #07130f4d 56%, transparent 70%);
+}
+
+.detail .hero-coast .hero-copy {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 6%;
+  align-items: end;
+  width: 100%;
+}
+
+/* The event's full name reads as one title, led by a smaller first line. */
+.detail .hero-coast .host-name {
+  display: block;
+  margin-bottom: .5em;
+  font-size: clamp(20px, 2.35vw, 36px);
+  font-weight: 560;
+  line-height: 1.1;
+  letter-spacing: -.025em;
+}
+
+/* Partners: the photograph runs uncropped to the right edge. */
+
+.detail .hero-split {
+  display: grid;
+  grid-template-columns: 43% 1fr;
+  grid-template-areas: "copy picture";
+  gap: 4.5%;
+  align-items: center;
+  padding: clamp(112px, 11vw, 200px) 0 clamp(44px, 5vw, 92px) var(--pad);
+  background: var(--forest);
+}
+
+.detail .hero-split figure {
+  grid-area: picture;
+}
+
+.detail .hero-split .hero-copy {
+  grid-area: copy;
+}
+
+.detail .hero-split img {
+  width: 100%;
+  height: auto;
+}
+
+.detail .hero-split h1 {
+  font-size: clamp(38px, 5.3vw, 90px);
+}
+
+.detail :is(.hero, .ground) figcaption {
+  margin-top: .8em;
+  font-size: clamp(13px, 1.05vw, 15px);
+  line-height: 1.35;
+  letter-spacing: 0;
+}
+
+/* Section grounds */
+
+.detail .ground {
+  padding: var(--space) var(--pad);
+  scroll-margin-top: 0;
+}
+
+.detail .ground-limestone,
+.detail .ground-paper {
+  --focus: var(--focus-on-light);
+  --rule: var(--rule-light);
+
+  color: var(--ink);
+}
+
+.detail .ground-limestone {
+  background: var(--limestone);
+}
+
+.detail .ground-paper {
+  background: var(--paper);
+}
+
+.detail .ground-night {
+  background: var(--night);
+  color: var(--bone);
+}
+
+.detail .ground-forest {
+  background: var(--forest);
+  color: var(--bone);
+}
+
+.detail .ground-night .action:not(.primary),
+.detail .ground-forest .action:not(.primary) {
+  color: var(--brass);
+}
+
+/* Shared text arrangements */
+
+.detail .prose > p {
+  max-width: 34em;
+  margin-top: 1em;
+}
+
+.detail .prose > h2 + p {
+  margin-top: 1.35em;
+}
+
+.detail .heading-row {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 1.5em 7%;
+  align-items: end;
+}
+
+.detail .heading-row p {
+  max-width: 32em;
+}
+
+.detail .rows > li {
+  padding: 1.05em 0;
+  border-top: 1px solid var(--rule);
+}
+
+.detail .rows > li:last-child {
+  border-bottom: 1px solid var(--rule);
+}
+
+.detail .rows h3 + p {
+  margin-top: .35em;
+}
+
+/* Drive days */
+
+.detail .shortlist {
+  display: grid;
+  grid-template-columns: 54% 1fr;
+  gap: 6%;
+  align-items: center;
+}
+
+.detail .shortlist img {
+  width: 100%;
+  height: auto;
+}
+
+.detail .test-sheet {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 7%;
+  margin-top: clamp(32px, 4.4vw, 76px);
+}
+
+.detail .test-sheet > div {
+  display: grid;
+  grid-template-columns: 9em 1fr;
+  gap: 1.2em;
+  align-items: baseline;
+  padding: 1.25em 0 1.35em;
+  border-top: 1px solid var(--rule);
+}
+
+.detail .morning {
+  display: grid;
+  grid-template-columns: 1fr 57%;
+  gap: 5.5%;
+  align-items: center;
+  padding-right: 0;
+}
+
+.detail .morning img {
+  width: 100%;
+  height: auto;
+}
+
+.detail .prose > .aside-note {
+  margin-top: .9em;
+  color: var(--brass);
+}
+
+.detail .morning figcaption {
+  padding-right: 1.5em;
+}
+
+.detail .the-day {
+  display: grid;
+  grid-template-columns: 1fr 34%;
+  gap: 8%;
+  align-items: end;
+}
+
+.detail .the-day .rows {
+  margin-top: clamp(26px, 3.2vw, 54px);
+}
+
+.detail .bring {
+  padding: clamp(24px, 2.6vw, 44px);
+  background: var(--forest);
+  color: var(--bone);
+}
+
+.detail .bring h3 {
+  font-size: 1.5em;
+}
+
+.detail .bring ul {
+  margin-top: .9em;
+}
+
+.detail .bring li {
+  padding: .62em 0;
+  border-top: 1px solid var(--rule-dark);
+}
+
+/* Workplace visits */
+
+.detail .noticed {
+  display: grid;
+  gap: clamp(24px, 2.7vw, 46px);
+  margin-top: clamp(36px, 5vw, 86px);
+}
+
+.detail .noticed li {
+  display: grid;
+  grid-template-columns: minmax(auto, 40%) 1fr;
+  gap: .3em 4%;
+  align-items: baseline;
+}
+
+/* Each observation steps in, following the offset in the logo. */
+.detail .noticed li:nth-child(2) {
+  margin-left: 8%;
+}
+
+.detail .noticed li:nth-child(3) {
+  margin-left: 16%;
+}
+
+.detail .noticed h3 {
+  font-size: clamp(25px, 2.9vw, 46px);
+  line-height: 1.06;
+  letter-spacing: -.04em;
+}
+
+.detail .noticed p {
+  max-width: 27em;
+}
+
+.detail .host {
+  display: grid;
+  grid-template-columns: 30% 1fr;
+  gap: 7%;
+}
+
+.detail .host-lists {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8%;
+}
+
+.detail .host-lists .rows {
+  margin-top: 1.1em;
+}
+
+.detail .host-lists .rows > li {
+  padding: .8em 0;
+}
+
+.detail .run-sheet {
+  margin-top: clamp(34px, 4.4vw, 76px);
+}
+
+.detail .run-sheet li {
+  display: grid;
+  grid-template-columns: 23% 25% 1fr;
+  gap: 2%;
+  align-items: baseline;
+  padding: clamp(15px, 1.6vw, 27px) 0;
+  border-top: 1px solid var(--rule);
+}
+
+.detail .run-sheet time {
+  color: var(--brass);
+  font: 560 clamp(25px, 2.9vw, 46px) / 1 var(--font-display);
+  letter-spacing: -.04em;
+  white-space: nowrap;
+}
+
+.detail .feedback {
+  display: grid;
+  grid-template-columns: 1fr 48%;
+  gap: 8%;
+  align-items: center;
+}
+
+.detail .question-form {
+  padding: clamp(24px, 3.2vw, 56px) clamp(20px, 3vw, 52px) clamp(30px, 3.8vw, 66px);
+  background: #fffdf8;
+  border-top: 3px solid var(--bronze);
+}
+
+/* Space to write, as on the printed form. */
+.detail .question-form li {
+  padding-bottom: 2.5em;
+  border-bottom: 1px solid var(--rule);
+  font-weight: 560;
+}
+
+.detail .question-form li + li {
+  padding-top: .9em;
+}
+
+/* Launches */
+
+.detail .audiences {
+  margin-top: clamp(30px, 4vw, 70px);
+}
+
+.detail .audiences article {
+  display: grid;
+  grid-template-columns: 31% 1fr 1fr;
+  gap: 4%;
+  padding: clamp(22px, 2.5vw, 44px) 0;
+  border-top: 1px solid var(--rule);
+}
+
+.detail .audiences h3 {
+  font-size: clamp(25px, 2.9vw, 46px);
+  line-height: 1.04;
+  letter-spacing: -.04em;
+}
+
+.detail .audiences .need {
+  color: var(--mute);
+}
+
+.detail .reveal-run {
+  display: grid;
+  grid-template-columns: 47% 1fr;
+  background: var(--night);
+  color: var(--bone);
+}
+
+.detail .reveal-run figure {
+  position: relative;
+  min-height: 100%;
+}
+
+.detail .reveal-run img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 74% 100%;
+}
+
+.detail .reveal-copy {
+  padding: var(--space) max(9.4%, (100vw - 1728px) / 2) var(--space) 11%;
+}
+
+.detail .reveal-copy ol {
+  margin-top: clamp(28px, 3.2vw, 56px);
+}
+
+.detail .reveal-copy li + li {
+  margin-top: 1.5em;
+}
+
+.detail .reveal-copy li p {
+  max-width: 31em;
+  margin-top: .3em;
+}
+
+.detail .field-notes {
+  margin-top: clamp(28px, 3.6vw, 62px);
+  columns: 2;
+  column-gap: 8%;
+}
+
+.detail .field-notes p {
+  break-inside: avoid;
+  padding-bottom: 1.5em;
+  font-size: 1.1em;
+}
+
+.detail .field-notes strong {
+  font-weight: 680;
+}
+
+.detail .brief {
+  display: grid;
+  grid-template-columns: 39% 1fr;
+  gap: 9%;
+  align-items: start;
+}
+
+/* Fleet summit */
+
+.detail .route {
+  display: grid;
+  grid-template-columns: 1fr 50%;
+  gap: 7%;
+  align-items: center;
+}
+
+.detail .route-sheet {
+  padding: clamp(10px, 1.4vw, 24px) clamp(20px, 2.8vw, 48px);
+  background: var(--paper);
+  border-top: 3px solid var(--bronze);
+}
+
+.detail .route-sheet > div {
+  display: grid;
+  grid-template-columns: 6em 1fr;
+  gap: 1.2em;
+  align-items: baseline;
+  padding: 1em 0;
+}
+
+.detail .route-sheet > div + div {
+  border-top: 1px solid var(--rule);
+}
+
+/* Opening day. Two photographs of equal size share an edge, and the brass
+   line steps down between them as it does in the logo. */
+
+.detail .opening {
+  padding-inline: 0;
+}
+
+.detail .opening .heading-row {
+  padding-inline: var(--pad);
+}
+
+.detail .choice {
+  --edge: min(5vw, 96px);
+  --step: clamp(20px, 2.6vw, 50px);
+
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  max-width: 1920px;
+  margin: clamp(30px, 4vw, 70px) auto 0;
+}
+
+.detail .choice article {
+  position: relative;
+  border-top: 2px solid var(--brass);
+}
+
+.detail .choice article + article {
+  margin-top: var(--step);
+}
+
+.detail .choice article + article::before {
+  content: "";
+  position: absolute;
+  top: calc(-1 * var(--step) - 2px);
+  left: 0;
+  height: calc(var(--step) + 2px);
+  border-left: 2px solid var(--brass);
+}
+
+.detail :is(.choice, .beside) img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+.detail .choice img {
+  aspect-ratio: 1.12;
+}
+
+.detail .choice img[src*="norwell"] {
+  object-position: 38% 50%;
+}
+
+.detail .choice img[src*="royal-pines"] {
+  object-position: 88% 50%;
+}
+
+.detail .choice-copy {
+  padding: clamp(22px, 2.6vw, 46px) clamp(20px, 5vw, 96px) 0 var(--edge);
+}
+
+.detail .choice article + article .choice-copy {
+  padding-right: var(--edge);
+  padding-left: clamp(20px, 3vw, 58px);
+}
+
+.detail :is(.choice, .beside) h3 {
+  font-size: clamp(27px, 3.3vw, 56px);
+  line-height: 1.02;
+  letter-spacing: -.045em;
+}
+
+.detail :is(.choice, .beside) p {
+  max-width: 33em;
+  margin-top: .8em;
+}
+
+.detail .place strong {
+  display: block;
+  color: var(--brass);
+  font: 620 1.12em/1.25 var(--font-display);
+  letter-spacing: -.02em;
+}
+
+.detail .place span {
+  display: block;
+  margin-top: .15em;
+}
+
+.detail .opening .opening-end {
+  align-items: baseline;
+  margin-top: clamp(36px, 4.8vw, 84px);
+}
+
+.detail .opening-end h3 {
+  color: var(--brass);
+  font-size: clamp(25px, 2.9vw, 46px);
+  line-height: 1.06;
+  letter-spacing: -.04em;
+}
+
+.detail .approval {
+  display: grid;
+  grid-template-columns: 1fr 45%;
+  gap: 9%;
+  align-items: center;
+}
+
+.detail .letter-extract {
+  padding: clamp(26px, 3.6vw, 62px) clamp(22px, 3.4vw, 58px);
+  background: #fffdf8;
+  box-shadow: 0 18px 44px -26px #17201a80;
+}
+
+.detail .letter-extract ul {
+  margin-top: 1em;
+  padding-left: 1.1em;
+  list-style: disc;
+}
+
+.detail .letter-extract li + li {
+  margin-top: .6em;
+}
+
+.detail .letter-extract p {
+  margin-top: 1.8em;
+  padding-top: .9em;
+  border-top: 1px solid var(--rule);
+  color: var(--mute);
+  font-size: .88em;
+}
+
+/* Partners. The path steps down towards the trial. */
+
+.detail .path {
+  --step: clamp(18px, 2.2vw, 40px);
+
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin-top: clamp(38px, 5vw, 86px);
+}
+
+.detail .path li {
+  position: relative;
+  padding: 1.3em 1.6em 0 1.1em;
+  border-top: 2px solid var(--bronze);
+}
+
+.detail .path li:first-child {
+  padding-left: 0;
+}
+
+.detail .path li:nth-child(2) {
+  margin-top: var(--step);
+}
+
+.detail .path li:nth-child(3) {
+  margin-top: calc(var(--step) * 2);
+}
+
+.detail .path li:nth-child(4) {
+  margin-top: calc(var(--step) * 3);
+}
+
+.detail .path li + li::before {
+  content: "";
+  position: absolute;
+  top: calc(-1 * var(--step) - 2px);
+  left: 0;
+  height: calc(var(--step) + 2px);
+  border-left: 2px solid var(--bronze);
+}
+
+.detail .path p {
+  margin-top: .55em;
+}
+
+.detail .path-note {
+  max-width: 41em;
+  margin-top: clamp(34px, 4vw, 70px);
+}
+
+/* The opening day leads into the opportunities on the same dark ground.
+   The circuit runs off the left edge and the course sits lower, beside it. */
+
+.detail .beside {
+  display: grid;
+  grid-template-columns: 56% 1fr;
+  grid-template-rows: auto auto 1fr;
+  grid-template-areas:
+    "drive intro"
+    "drive golf"
+    "drive end";
+  column-gap: 6%;
+  padding-bottom: 0;
+  padding-left: 0;
+}
+
+.detail .beside-intro {
+  grid-area: intro;
+  padding-bottom: clamp(30px, 3.6vw, 64px);
+}
+
+.detail .beside h2 {
+  font-size: clamp(30px, 3.9vw, 62px);
+}
+
+.detail .beside-drive {
+  grid-area: drive;
+}
+
+.detail .beside-golf {
+  grid-area: golf;
+}
+
+.detail .beside-drive img {
+  aspect-ratio: 1.1;
+  object-position: 40% 50%;
+}
+
+.detail .beside-golf img {
+  aspect-ratio: 1.1;
+  object-position: 48% 50%;
+}
+
+.detail .beside article > div {
+  padding-top: clamp(20px, 2.2vw, 38px);
+}
+
+.detail .beside-drive > div {
+  padding-left: max(5vw, (100vw - 1728px) / 2);
+}
+
+.detail .beside-end {
+  grid-area: end;
+  margin-top: 1.5em;
+  padding-top: .4em;
+  border-top: 1px solid var(--rule);
+}
+
+.detail .invited {
+  display: grid;
+  grid-template-columns: 38% 1fr;
+  gap: 8%;
+}
+
+.detail .invited li {
+  padding: .74em 0;
+  border-top: 1px solid var(--rule);
+  font-size: clamp(18px, 1.75vw, 27px);
+  line-height: 1.3;
+}
+
+.detail .invited strong {
+  color: var(--bronze);
+  font-weight: 600;
+}
+
+.detail .terms-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8%;
+  margin-top: clamp(28px, 3.4vw, 60px);
+}
+
+.detail .terms-columns > div {
+  padding-top: 1.1em;
+  border-top: 1px solid var(--rule);
+}
+
+.detail .terms-columns p {
+  max-width: 32em;
+  margin-top: .55em;
+}
+
+/* Last request and related pages */
+
+.detail .closing-call {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 1.4em 8%;
+  align-items: start;
+}
+
+.detail .closing-call p {
+  max-width: 34em;
+}
+
+.detail .closing-call p + p {
+  margin-top: .9em;
+}
+
+.detail .onward {
+  display: flex;
+  gap: clamp(28px, 5vw, 92px);
+  padding-block: clamp(36px, 4.4vw, 76px);
+}
+
+.detail .onward a {
+  flex: 1;
+  max-width: 28em;
+}
+
+.detail .onward strong {
+  display: block;
+  color: var(--brass);
+  font: 620 1.22em/1.25 var(--font-display);
+  letter-spacing: -.026em;
+}
+
+.detail .onward span {
+  display: block;
+  margin-top: .3em;
+}
+
+@media (hover: hover) {
+  .detail .onward a:hover strong {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: .22em;
+  }
+
+  /* The download arrow points down, so it moves down. */
+  .detail .download:hover svg {
+    transform: translateY(.12em);
+  }
+}
+
+/* Beyond the photograph's full width, its edges fade into the page. */
+@media (min-width: 1729px) {
+  .detail .hero-stage > img {
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  }
+}
+
+/* Keep the full car in frame on short, wide laptop screens. */
+@media (min-width: 821px) and (max-height: 800px) {
+  .detail .hero-stage > img {
+    width: min(100%, 152vh);
+    height: auto;
+    object-fit: cover;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  }
+}
+
+/* Small laptops and landscape tablets */
+
+@media (max-width: 1080px) {
+  .detail .test-sheet > div {
+    grid-template-columns: 1fr;
+    gap: .4em;
+  }
+
+  .detail .host {
+    grid-template-columns: 1fr;
+    gap: 2em;
+  }
+
+  .detail .path {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 7%;
+    row-gap: 2em;
+  }
+
+  .detail .path li,
+  .detail .path li:nth-child(n) {
+    margin-top: 0;
+    padding-left: 0;
+  }
+
+  .detail .path li:nth-child(even) {
+    margin-top: var(--step);
+  }
+
+  .detail .path li + li::before {
+    display: none;
+  }
+}
+
+/* Portrait tablets and phones. The masthead changes at 620px. */
+
+@media (max-width: 820px) {
+  .detail .hero-side,
+  .detail .hero-split {
+    display: block;
+    min-height: 0;
+    padding: 0 0 40px;
+  }
+
+  .detail .hero-side .hero-copy,
+  .detail .hero-split .hero-copy {
+    width: auto;
+    padding: 0 var(--pad);
+  }
+
+  .detail .hero-side > img {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: auto;
+    margin-top: 5vw;
+    aspect-ratio: 3 / 2;
+    -webkit-mask-image: linear-gradient(transparent, #000 34%, #000 90%, transparent);
+    mask-image: linear-gradient(transparent, #000 34%, #000 90%, transparent);
+  }
+
+  .detail .hero-side::after {
+    background: linear-gradient(180deg, #0d1511 3vw, #0d1511a6 13vw, transparent 24vw);
+  }
+
+  .detail .hero-side h1 {
+    max-width: none;
+    font-size: clamp(33px, 9.4vw, 66px);
+  }
+
+  .detail .hero-split figure {
+    padding-top: 84px;
+  }
+
+  .detail .hero-split img {
+    aspect-ratio: 2.17 / 1;
+    object-fit: cover;
+    object-position: 50% 49%;
+  }
+
+  .detail .hero-split .hero-copy {
+    margin-top: 20px;
+  }
+
+  .detail .hero-split figcaption {
+    padding: 0 var(--pad);
+  }
+
+  .detail .hero-split h1 {
+    font-size: clamp(33px, 9.4vw, 66px);
+  }
+
+  .detail .hero-road::after {
+    background: linear-gradient(100deg, #0a130fe6, #0a130faa 54%, transparent 90%);
+  }
+
+  .detail .hero-road .hero-copy {
+    width: 64%;
+  }
+
+  .detail .hero-stage .hero-copy,
+  .detail .hero-coast .hero-copy {
+    display: block;
+  }
+
+  .detail .hero-stage h1 + div,
+  .detail .hero-coast h1 + div {
+    margin-top: 1.2em;
+  }
+
+  .detail .heading-row,
+  .detail .shortlist,
+  .detail .morning,
+  .detail .the-day,
+  .detail .feedback,
+  .detail .reveal-run,
+  .detail .brief,
+  .detail .route,
+  .detail .approval,
+  .detail .invited,
+  .detail .closing-call {
+    grid-template-columns: 1fr;
+    gap: 1.9em;
+  }
+
+  .detail .heading-row,
+  .detail .closing-call {
+    gap: 1.1em;
+  }
+
+  /* Photographs run edge to edge once the columns stack. */
+  .detail .morning {
+    padding-inline: 0;
+  }
+
+  .detail .morning > .prose,
+  .detail .morning figcaption {
+    padding-inline: var(--pad);
+  }
+
+  .detail .beside {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto;
+    grid-template-areas:
+      "intro intro"
+      "drive golf"
+      "end end";
+    column-gap: 5%;
+    padding-left: var(--pad);
+  }
+
+  .detail .beside-drive > div {
+    padding-left: 0;
+  }
+
+  /* The title sits higher here, so the shade reaches further up the skyline. */
+  .detail .hero-coast::after {
+    background:
+      linear-gradient(180deg, #0a1510ef, #0a1510ad 12%, transparent 34%),
+      linear-gradient(0deg, #07130ff2, #07130fcc 42%, #07130f94 68%, transparent 88%);
+  }
+
+  .detail .reveal-run {
+    gap: 0;
+  }
+
+  .detail .reveal-run figure {
+    min-height: 0;
+  }
+
+  .detail .reveal-run img {
+    position: static;
+    height: auto;
+    aspect-ratio: 3 / 2;
+  }
+
+  .detail .reveal-copy {
+    padding: 38px var(--pad) var(--space);
+  }
+
+  .detail .audiences article {
+    grid-template-columns: 1fr 1fr;
+    gap: .8em 7%;
+  }
+
+  .detail .audiences h3 {
+    grid-column: 1 / -1;
+  }
+
+  .detail .run-sheet li {
+    grid-template-columns: 8.2em 1fr;
+    gap: .35em 1em;
+  }
+
+  .detail .run-sheet p {
+    grid-column: 2;
+  }
+}
+
+@media (max-width: 620px) {
+  .detail {
+    --size: 16px;
+    --space: 52px;
+  }
+
+  .detail .hero .meta {
+    font-size: 15px;
+  }
+
+  .detail .hero h1 + .meta {
+    margin-top: 1em;
+  }
+
+  .detail .hero .blurb {
+    margin-top: .65em;
+  }
+
+  .detail .hero .action,
+  .detail .ground .action {
+    font-size: 15px;
+  }
+
+  .detail .hero .primary {
+    margin-top: 1.25em;
+  }
+
+  .detail .hero .hero-actions {
+    margin-top: 1.25em;
+  }
+
+  .detail .hero .hero-actions .primary {
+    margin-top: 0;
+  }
+
+  .detail .primary {
+    gap: .9em;
+    padding-inline: 1.1em;
+  }
+
+  .detail .hero-road {
+    min-height: 0;
+    padding: 82vw var(--pad) 38px;
+  }
+
+  .detail .hero-road > img {
+    bottom: auto;
+    height: 100vw;
+    object-position: 72% 100%;
+    -webkit-mask-image: linear-gradient(#000 78%, transparent);
+    mask-image: linear-gradient(#000 78%, transparent);
+  }
+
+  .detail .hero-road::after {
+    background: linear-gradient(180deg, #0a130fe0, #0a130f8c 25vw, transparent 38vw, transparent 64vw, #0d1511d9 88vw, #0d1511 100vw);
+  }
+
+  .detail .hero-road .hero-copy {
+    width: auto;
+  }
+
+  .detail .hero-road h1,
+  .detail .hero-stage h1,
+  .detail .hero-coast h1 {
+    font-size: clamp(36px, 11.4vw, 66px);
+  }
+
+  .detail .hero-side > img {
+    margin-top: 11vw;
+  }
+
+  .detail .hero-side::after {
+    background: linear-gradient(180deg, #0d1511 11vw, #0d1511b3 25vw, transparent 38vw);
+  }
+
+  .detail .hero-stage > img {
+    margin-top: 11vw;
+    aspect-ratio: 3 / 2;
+    -webkit-mask-image: linear-gradient(transparent, #000 34%);
+    mask-image: linear-gradient(transparent, #000 34%);
+  }
+
+  .detail .hero-stage::after {
+    display: none;
+  }
+
+  .detail .hero-coast {
+    min-height: 0;
+    padding: 58vw var(--pad) 38px;
+  }
+
+  .detail .hero-coast > img {
+    bottom: auto;
+    height: 92vw;
+    object-position: 34% 50%;
+  }
+
+  .detail .hero-coast::after {
+    background: linear-gradient(180deg, #0a1510f5, #0a1510c7 24vw, transparent 38vw, transparent 43vw, #0d1511c7 61vw, #0d1511 88vw);
+  }
+
+  /* Clears the two-line masthead, which scales with the logo. */
+  .detail .hero-split figure {
+    padding-top: calc(21vw + 22px);
+  }
+
+  .detail .test-sheet,
+  .detail .host-lists,
+  .detail .terms-columns,
+  .detail .choice,
+  .detail .path,
+  .detail .audiences article {
+    grid-template-columns: 1fr;
+  }
+
+  .detail .host-lists,
+  .detail .terms-columns {
+    gap: 1.8em;
+  }
+
+  /* One day after the other, each opening with its photograph edge to edge. */
+  .detail .choice article + article {
+    margin-top: 44px;
+  }
+
+  .detail .choice article + article::before {
+    display: none;
+  }
+
+  .detail .choice .choice-copy,
+  .detail .choice article + article .choice-copy {
+    padding-inline: 5.75vw;
+  }
+
+  .detail .beside {
+    display: block;
+    padding-inline: 0;
+  }
+
+  .detail .beside-intro,
+  .detail .beside article > div {
+    padding-inline: var(--pad);
+  }
+
+  .detail .beside-golf {
+    margin-top: 44px;
+  }
+
+  .detail .beside-end {
+    margin-inline: var(--pad);
+  }
+
+  .detail .test-sheet > div {
+    padding: 1em 0 1.1em;
+  }
+
+  .detail .path {
+    row-gap: 1.5em;
+  }
+
+  .detail .path li,
+  .detail .path li:nth-child(n) {
+    margin-top: 0;
+    padding-right: 0;
+  }
+
+  .detail .noticed li {
+    display: block;
+  }
+
+  .detail .noticed li:nth-child(2) {
+    margin-left: 6%;
+  }
+
+  .detail .noticed li:nth-child(3) {
+    margin-left: 12%;
+  }
+
+  .detail .noticed p {
+    margin-top: .35em;
+  }
+
+  .detail .run-sheet li {
+    display: block;
+  }
+
+  .detail .run-sheet h3 {
+    margin-top: .5em;
+  }
+
+  .detail .run-sheet p {
+    margin-top: .3em;
+  }
+
+  .detail .field-notes {
+    columns: 1;
+  }
+
+  .detail .field-notes p {
+    font-size: 1em;
+  }
+
+  .detail .route-sheet > div {
+    grid-template-columns: 1fr;
+    gap: .25em;
+  }
+
+  .detail .onward {
+    flex-direction: column;
+  }
+}

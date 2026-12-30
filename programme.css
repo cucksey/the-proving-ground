@@ -1,0 +1,182 @@
+/* Shared programme, venue illustration and partner formats. */
+.detail :is(.run, .venue, .offers) > p {
+  max-width: 43em;
+  margin-top: 1em;
+}
+
+.run nav,
+.run-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.4em 2.25em;
+  margin-top: 2em;
+}
+
+.run nav {
+  gap: .25em 1.6em;
+}
+
+.run nav a {
+  padding: .55em 0;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: .3em;
+  text-decoration-color: var(--bronze);
+}
+
+.run-links .action {
+  margin: 0;
+}
+
+.run-day,
+.offer-group {
+  display: grid;
+  grid-template-columns: 32% 1fr;
+  gap: 1em 6%;
+  margin-top: clamp(32px, 4vw, 72px);
+  border-top: 1px solid var(--rule);
+  scroll-margin-top: 1.2em;
+}
+
+.run-day > header,
+.offer-group > h3 {
+  align-self: start;
+  padding-top: 24px;
+}
+
+.run-day h3,
+.offer-group h3 {
+  font-size: clamp(27px, 2.7vw, 46px);
+  line-height: 1.04;
+  letter-spacing: -.04em;
+}
+
+.run-day header p {
+  margin-top: .5em;
+  color: var(--bronze);
+}
+
+.run-day li,
+.offer-group dl > div {
+  padding: 1.15em 0;
+}
+
+.run-day li + li,
+.offer-group dl > div + div {
+  border-top: 1px solid var(--rule);
+}
+
+.run-day li {
+  display: grid;
+  grid-template-columns: 5.8em auto;
+}
+
+.run-day span {
+  color: var(--bronze);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.run-day strong,
+.venue strong,
+.offer-group dt {
+  font: 640 1.1em/1.24 var(--font-display);
+  letter-spacing: -.02em;
+}
+
+.run-day li p,
+.offer-group dd,
+.venue li p {
+  font-size: .94em;
+  margin-top: .25em;
+}
+
+.run-day li p {
+  color: var(--mute);
+}
+
+.venue-grid {
+  display: grid;
+  align-items: start;
+  grid-template-columns: 56% 1fr;
+  gap: 2.5em 5%;
+  margin-top: clamp(32px, 4.5vw, 76px);
+}
+
+.venue figure img {
+  width: 100%;
+  height: auto;
+}
+
+.venue ol {
+  counter-reset: zone;
+}
+
+.venue li {
+  position: relative;
+  padding: 0 0 1em 3.25em;
+  counter-increment: zone;
+}
+
+.venue li::before {
+  position: absolute;
+  top: 0;
+  left: 0;
+  content: counter(zone);
+  display: grid;
+  place-items: center;
+  color: var(--brass);
+  font-weight: 650;
+  width: 2.25em;
+  height: 2.25em;
+  border: 1px solid var(--rule);
+  border-radius: 50%;
+}
+
+.venue li:last-child {
+  padding-bottom: 0;
+}
+
+@media (min-width: 901px) {
+  .venue figure,
+  .run-day header,
+  .offer-group > h3 {
+    position: sticky;
+    top: 1em;
+  }
+}
+
+@media (max-width: 900px) {
+  .venue-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .venue ol {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: .5em 5%;
+  }
+}
+
+@media (max-width: 700px) {
+  .run-day,
+  .offer-group,
+  .venue ol {
+    grid-template-columns: 1fr;
+  }
+
+  .run-day li {
+    grid-template-columns: 5.1em auto;
+  }
+
+  .run nav {
+    column-gap: 1.15em;
+  }
+
+  .run-day li p,
+  .offer-group dd,
+  .venue li p {
+    font-size: 1em;
+  }
+}
